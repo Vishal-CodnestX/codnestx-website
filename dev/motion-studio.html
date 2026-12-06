@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Motion Studio · CodnestX development</title><link rel="stylesheet" href="/business-systems.css"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"/></head>
+<body class="fm-studio"><header class="studio-header"><a href="/#business-systems-section">CodnestX</a><span>Motion Studio <small>Development only</small></span></header>
+<main><div class="studio-intro"><div><p class="studio-eyebrow">FEATURE MOTION SYSTEM V1.0</p><h1>Business stories, in motion.</h1><p>Four 14-second workflows. All people, amounts and transactions are illustrative demo data.</p></div><p class="studio-asset-note">Synthetic demo portraits · Official local integration logos · No provider calls</p></div>
+<form class="studio-controls" onsubmit="return false">
+<label>Story<select id="studio-story"><option value="all">All four stories</option><option value="erp">Custom ERP</option><option value="crm">CRM &amp; Sales</option><option value="hrms">HRMS &amp; Workforce</option><option value="automation">AI &amp; Automation</option></select></label>
+<button id="studio-play" type="button">Pause</button><button id="studio-replay" type="button">Replay</button>
+<label>Speed<select id="studio-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<label>Preview width<select id="studio-width"><option value="desktop">Desktop</option><option value="mobile">Mobile · 300 px visual</option><option value="compact">Narrow · 280 px visual</option></select></label>
+<label class="studio-toggle"><input type="checkbox" id="studio-reduced"/>Reduced motion</label>
+<label class="studio-toggle"><input type="checkbox" id="studio-fallback"/>Static fallback</label>
+<label class="studio-toggle"><input type="checkbox" id="studio-gallery"/>All 24 scenes</label>
+<label class="studio-scrub">Timeline <input id="studio-time" type="range" min="0" max="14" step="0.05" value="0"/><output id="studio-time-value">0.0 / 14.0s</output></label>
+</form>
+<details class="studio-capture"><summary>Save browser QA captures</summary><label>Capture name<input id="capture-name" type="text" placeholder="erp-scene-1.jpg"/></label><label>JPEG base64<textarea id="capture-data" rows="2"></textarea></label><button type="button" id="capture-save">Save capture</button><output id="capture-status"></output></details>
+<p id="studio-state" role="status" aria-live="polite"></p><div id="studio-stage" class="studio-stage" data-width="desktop"></div>
+</main><script type="module" src="/src/feature-motion/studio.js"></script></body></html>
