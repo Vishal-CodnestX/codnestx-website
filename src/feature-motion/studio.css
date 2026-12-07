@@ -1,0 +1,41 @@
+:root { --cx-navy: #060821; --cx-body: #334155; --cx-muted: #546078; --cx-blue-deep: #0170ba; --font-display: 'Plus Jakarta Sans', sans-serif; }
+* { box-sizing: border-box; }
+.fm-studio { margin: 0; background: #f5f9fd; color: #142744; font-family: Inter, sans-serif; }
+.studio-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; border-bottom: 1px solid #dbe6ef; background: #fff; }
+.studio-header a { color: #176d9d; text-decoration: none; font-weight: 600; }
+.studio-header span { font-size: 14px; }
+.studio-header small { margin-left: 12px; color: #8a6226; font-size: 11px; padding: 5px 9px; border-radius: 6px; background: #fff2d8; }
+.fm-studio main { max-width: 1440px; padding: 28px 32px 60px; margin: auto; }
+.studio-intro { display: flex; justify-content: space-between; gap: 40px; align-items: end; }
+.studio-eyebrow { color: #3581ac; font-size: 11px; letter-spacing: .1em; font-weight: 600; }
+.studio-intro h1 { margin: 10px 0 12px; font: 600 32px 'Plus Jakarta Sans', sans-serif; letter-spacing: -.04em; }
+.studio-intro p { font-size: 13px; color: #60768a; line-height: 1.6; }
+.studio-intro .studio-asset-note { max-width: 270px; font-size: 11px; }
+.studio-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; padding: 20px; margin-top: 22px; border: 1px solid #dce7f0; border-radius: 12px; background: #fff; }
+.studio-controls label { display: flex; flex-direction: column; gap: 7px; color: #526b7f; font-size: 11px; }
+.studio-controls select, .studio-controls button { font: 500 12px Inter, sans-serif; padding: 10px 13px; min-height: 37px; border: 1px solid #d0dfeb; border-radius: 7px; background: #f8fbfe; color: #254a66; }
+.studio-controls button { cursor: pointer; }
+.studio-controls button:disabled { opacity: .5; cursor: default; }
+.studio-controls .studio-toggle { flex-direction: row; align-items: center; min-height: 37px; gap: 6px; }
+.studio-controls .studio-scrub { flex: 1 0 100%; display: grid; grid-template-columns: 62px 1fr 100px; align-items: center; }
+.studio-scrub input { width: 100%; accent-color: #1683ba; }
+#studio-state { min-height: 19px; font-size: 12px; color: #526b7f; margin: 18px 0; }
+.studio-capture { margin-top: 16px; color: #70869a; font-size: 11px; }
+.studio-capture label { display: inline-flex; flex-direction: column; gap: 4px; margin: 10px; }
+.studio-capture input, .studio-capture textarea { max-width: 260px; font: 11px Inter, sans-serif; }
+.studio-capture output { margin-left: 12px; }
+.studio-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.studio-sample { min-width: 0; padding: 20px; background: #fff; border-radius: 16px; border: 1px solid #dce7ef; }
+.studio-sample-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.studio-sample h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.studio-sample-header > span { font-size: 10px; color: #6a8194; }
+.studio-visual { position: relative; width: min(100%, 370px); height: 310px; margin: auto; border-radius: 15px; border: 1px solid #d3e5ef; background: #fff; box-shadow: none; }
+.studio-stage[data-width="mobile"] .studio-visual { width: 300px; max-width: 100%; }
+.studio-stage[data-width="compact"] .studio-visual { width: 280px; height: 310px; }
+.studio-stage--gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.studio-stage--gallery .studio-sample { padding: 12px; }
+.studio-stage--gallery .studio-sample-header { display: block; min-height: 43px; }
+.studio-stage--gallery .studio-sample-header > span { display: block; margin-top: 5px; }
+.studio-stage--gallery .studio-visual { height: 310px; }
+@media (max-width: 1000px) { .studio-stage--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .fm-studio main { padding: 20px 16px; } .studio-header { padding: 18px 16px; } .studio-intro { display: block; } .studio-stage { grid-template-columns: 1fr; } .studio-sample { padding: 14px; } .studio-controls { gap: 12px; padding: 14px; } .studio-controls .studio-scrub { grid-template-columns: 1fr; } }

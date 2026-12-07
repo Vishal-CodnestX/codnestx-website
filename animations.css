@@ -9021,3 +9021,27 @@ body {
 
 
 
+
+/* One responsive scale for homepage section titles, including compact sections. */
+:root { --cx-section-heading-size: clamp(2.25rem, 3.6vw, 3.3rem); }
+:is(#kpi-bento-section, #business-systems-section, #problems-solved-section, #trusted-section, #ai-engine-section, #cx-cta-section) h2.cx-section-heading {
+  font-size: var(--cx-section-heading-size) !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.028em !important;
+}
+
+/* Give the shared heading scale full width before the banner actions. */
+#problems-solved-section .cx-ps-dark-banner .cx-ps-banner-bottom {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 18px !important;
+}
+#problems-solved-section .cx-ps-dark-banner .cx-ps-banner-copy {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+}
+#problems-solved-section .cx-ps-dark-banner .cx-ps-banner-foot {
+  width: 100% !important;
+  justify-content: space-between !important;
+}
