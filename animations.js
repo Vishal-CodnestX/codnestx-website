@@ -121,9 +121,9 @@
     var lenis = null;
     if (hasLenis && !prefersReduced) {
       lenis = new window.Lenis({
-        lerp: 0.085,
-        wheelMultiplier: 0.95,
-        touchMultiplier: 1.4,
+        lerp: 0.068,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.35,
         smoothWheel: true,
         syncTouch: false,
         autoRaf: false
@@ -131,6 +131,9 @@
 
       window.__cxLenis = lenis;
       if (hasST) {
+        if (typeof window.ScrollTrigger.config === "function") {
+          window.ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
+        }
         lenis.on("scroll", window.ScrollTrigger.update);
       }
       if (hasGSAP) {
@@ -262,27 +265,28 @@
       });
     }
 
-    // Smooth Anchor Navigation via lenis.scrollTo
-    document.querySelectorAll('a[href^="#"], [data-lenis-link]').forEach(function (anchor) {
-      anchor.addEventListener("click", function (e) {
-        var href = anchor.getAttribute("data-lenis-link") || anchor.getAttribute("href");
-        if (!href || href === "#" || href.indexOf("#system-flow-") === 0) return;
-        var target = document.querySelector(href);
-        if (!target) return;
-        e.preventDefault();
-        if (mobileMenuOpen) toggleMobileMenu(false);
-        var headerH = header ? header.offsetHeight : 72;
-        if (lenis) {
-          lenis.scrollTo(target, {
-            offset: -headerH,
-            duration: 1.25,
-            easing: TOKENS.easeOutExpoFn
-          });
-        } else {
-          var topPos = target.getBoundingClientRect().top + window.pageYOffset - headerH;
-          window.scrollTo({ top: topPos, behavior: prefersReduced ? "auto" : "smooth" });
-        }
-      });
+    // Smooth Anchor Navigation via lenis.scrollTo (delegated for static & dynamic links)
+    document.addEventListener("click", function (e) {
+      var anchor = e.target && e.target.closest ? e.target.closest('a[href^="#"], [data-lenis-link]') : null;
+      if (!anchor) return;
+      var href = anchor.getAttribute("data-lenis-link") || anchor.getAttribute("href");
+      if (!href || href === "#" || href.indexOf("#system-flow-") === 0) return;
+      var target = null;
+      try { target = document.querySelector(href); } catch (err) { return; }
+      if (!target) return;
+      e.preventDefault();
+      if (mobileMenuOpen) toggleMobileMenu(false);
+      var headerH = header ? header.offsetHeight : 72;
+      if (lenis) {
+        lenis.scrollTo(target, {
+          offset: -headerH,
+          duration: 1.25,
+          easing: TOKENS.easeOutExpoFn
+        });
+      } else {
+        var topPos = target.getBoundingClientRect().top + window.pageYOffset - headerH;
+        window.scrollTo({ top: topPos, behavior: prefersReduced ? "auto" : "smooth" });
+      }
     });
 
     // ==========================================================================
@@ -2049,37 +2053,37 @@
             cachedWfCardEl.style.transform = "translate3d(0," + exitLiftY.toFixed(2) + "px,0)";
           }
 
-          // 1) Progressive Badge reveal (0.00 -> 0.14)
+          // 1) Progressive Badge reveal — 60% slower (0.00 -> 0.224)
           if (cachedWfBadgeEl) {
-            var bRaw = clamped === 0 ? Math.max(0.92, lp / 0.10) : (lp / 0.14);
+            var bRaw = clamped === 0 ? Math.max(0.92, lp / 0.16) : (lp / 0.224);
             var bE = easeOutCubic(bRaw);
             cachedWfBadgeEl.style.opacity = bE.toFixed(3);
             cachedWfBadgeEl.style.transform = "translate3d(0," + ((1 - bE) * 20).toFixed(2) + "px,0)";
           }
 
-          // 2) Progressive Heading reveal (0.05 -> 0.24)
+          // 2) Progressive Heading reveal — 60% slower (0.08 -> 0.384)
           if (cachedWfTitleEl) {
-            var tRaw = clamped === 0 ? Math.max(0.28, (lp - 0.01) / 0.18) : ((lp - 0.05) / 0.19);
+            var tRaw = clamped === 0 ? Math.max(0.28, (lp - 0.016) / 0.288) : ((lp - 0.08) / 0.304);
             var tE = easeOutCubic(tRaw);
             cachedWfTitleEl.style.opacity = tE.toFixed(3);
             cachedWfTitleEl.style.transform = "translate3d(0," + ((1 - tE) * 28).toFixed(2) + "px,0) scale(" + (0.975 + 0.025 * tE).toFixed(3) + ")";
           }
 
-          // 3) Progressive Description reveal (0.14 -> 0.34)
+          // 3) Progressive Description reveal — 60% slower (0.22 -> 0.54)
           if (cachedWfDescEl) {
-            var dRaw = clamped === 0 ? ((lp - 0.07) / 0.20) : ((lp - 0.14) / 0.20);
+            var dRaw = clamped === 0 ? ((lp - 0.11) / 0.32) : ((lp - 0.22) / 0.32);
             var dE = easeOutCubic(dRaw);
             cachedWfDescEl.style.opacity = dE.toFixed(3);
             cachedWfDescEl.style.transform = "translate3d(0," + ((1 - dE) * 24).toFixed(2) + "px,0)";
           }
 
-          // 4) Progressive Blue Pills reveal sequentially (0.24 -> 0.80)
+          // 4) Progressive Blue Pills reveal sequentially — 60% slower fade windows (0.34 -> 0.86)
           var count = cachedWfPillEls.length;
           if (count > 0) {
-            var spanStart = clamped === 0 ? 0.18 : 0.24;
-            var spanEnd = 0.80;
+            var spanStart = clamped === 0 ? 0.26 : 0.34;
+            var spanEnd = 0.86;
             var stepSpan = (spanEnd - spanStart) / count;
-            var pillFadeWindow = Math.max(0.11, stepSpan * 1.15);
+            var pillFadeWindow = Math.max(0.176, stepSpan * 1.84);
             for (var i = 0; i < count; i++) {
               var pStart = spanStart + i * stepSpan;
               var pE = easeOutCubic((lp - pStart) / pillFadeWindow);

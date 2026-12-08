@@ -1,0 +1,567 @@
+/* ==========================================================================
+   CodnestX Business Systems — Product Ecosystem Auto-Scrolling Slider
+   Matches CodnestX editorial light palette (#FFFFFF, #F5FAFF, #071430, #0170BA, #1998DC)
+   ========================================================================== */
+
+.cx-products-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(28px, 2.8vw, 40px) 0 clamp(64px, 6.5vw, 92px);
+  background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 46%, #F5FAFF 100%);
+  border-top: 1px solid rgba(1, 112, 186, 0.08);
+  border-bottom: 1px solid rgba(1, 112, 186, 0.08);
+  overflow: visible;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  z-index: 4;
+}
+
+.cx-products-header {
+  max-width: 960px;
+  margin: 0 auto clamp(34px, 3.6vw, 48px);
+  padding: 0 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cx-products-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0170BA;
+  margin-bottom: 14px;
+}
+
+.cx-products-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1998DC;
+  display: inline-block;
+}
+
+.cx-products-title-svg-wrap {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cx-products-title-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cx-products-subtitle {
+  max-width: 610px;
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  line-height: 1.62;
+  color: #475569;
+  font-weight: 400;
+}
+
+/* Slider Viewport & Edge Fades */
+.cx-products-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+.cx-products-viewport {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 18px 0 24px;
+  cursor: grab;
+}
+
+.cx-products-viewport:active {
+  cursor: grabbing;
+}
+
+.cx-products-viewport::before,
+.cx-products-viewport::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(48px, 8vw, 140px);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.cx-products-viewport::before {
+  left: 0;
+  background: linear-gradient(90deg, #F8FBFF 0%, rgba(248, 251, 255, 0.85) 38%, rgba(248, 251, 255, 0) 100%);
+}
+
+.cx-products-viewport::after {
+  right: 0;
+  background: linear-gradient(270deg, #F8FBFF 0%, rgba(248, 251, 255, 0.85) 38%, rgba(248, 251, 255, 0) 100%);
+}
+
+.cx-products-track {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Individual Product Card */
+.cx-product-card {
+  position: relative;
+  flex: 0 0 328px;
+  width: 328px;
+  min-height: 224px;
+  border-radius: 20px;
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 22px rgba(7, 20, 48, 0.045), 0 1px 2px rgba(7, 20, 48, 0.03);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease,
+              background-color 0.28s ease;
+  outline: none;
+  user-select: none;
+}
+
+.cx-product-card:hover,
+.cx-product-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(25, 152, 220, 0.42);
+  box-shadow: 0 16px 36px rgba(1, 112, 186, 0.11), 0 2px 8px rgba(7, 20, 48, 0.05);
+}
+
+/* Featured Live Product (ScanX) */
+.cx-product-card.is-featured {
+  background: linear-gradient(165deg, #FFFFFF 0%, #F7FBFF 100%);
+  border: 1.5px solid rgba(1, 112, 186, 0.28);
+  box-shadow: 0 14px 36px rgba(1, 112, 186, 0.10), 0 2px 6px rgba(7, 20, 48, 0.04);
+}
+
+.cx-product-card.is-featured::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 2.5px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #0170BA 0%, #1998DC 55%, #38BDF8 100%);
+}
+
+.cx-product-card.is-featured:hover,
+.cx-product-card.is-featured:focus-visible {
+  border-color: rgba(1, 112, 186, 0.52);
+  box-shadow: 0 20px 44px rgba(1, 112, 186, 0.15), 0 4px 12px rgba(7, 20, 48, 0.06);
+}
+
+/* Upcoming Product Cards ("To be revealed soon") */
+.cx-product-card.is-upcoming {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 250, 255, 0.85) 100%);
+  border: 1px dashed rgba(1, 112, 186, 0.22);
+  box-shadow: 0 4px 16px rgba(7, 20, 48, 0.03);
+}
+
+.cx-product-card.is-upcoming:hover,
+.cx-product-card.is-upcoming:focus-visible {
+  background: #FFFFFF;
+  border-style: solid;
+  border-color: rgba(25, 152, 220, 0.36);
+}
+
+/* Card Top Row */
+.cx-product-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cx-product-index {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748B;
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-product-card.is-featured .cx-product-index {
+  color: #0170BA;
+}
+
+.cx-product-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cx-product-status.is-live {
+  background: rgba(25, 152, 220, 0.10);
+  color: #0170BA;
+  border: 1px solid rgba(25, 152, 220, 0.22);
+}
+
+.cx-product-status.is-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1998DC;
+}
+
+.cx-product-status.is-soon {
+  background: rgba(15, 23, 42, 0.045);
+  color: #64748B;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Card Center Visual */
+.cx-product-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 8px 14px;
+  text-align: center;
+}
+
+.cx-product-logo-svg {
+  width: 100%;
+  max-width: 214px;
+  height: auto;
+  display: block;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cx-product-card.is-featured:hover .cx-product-logo-svg {
+  transform: scale(1.03);
+}
+
+.cx-upcoming-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #EFF7FE 0%, #FFFFFF 100%);
+  border: 1px solid rgba(1, 112, 186, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0170BA;
+  margin-bottom: 14px;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.cx-product-card.is-upcoming:hover .cx-upcoming-emblem {
+  transform: scale(1.06);
+  border-color: rgba(25, 152, 220, 0.35);
+}
+
+.cx-upcoming-emblem svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+
+.cx-upcoming-label {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.cx-upcoming-sub {
+  margin-top: 5px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12.5px;
+  color: #64748B;
+  font-weight: 400;
+}
+
+/* Card Bottom Row */
+.cx-product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.cx-product-card.is-featured .cx-product-card-footer {
+  border-top-color: rgba(1, 112, 186, 0.10);
+  color: #0170BA;
+  font-weight: 600;
+}
+
+.cx-product-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cx-product-hint svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+}
+
+/* Slider Controls Bar */
+.cx-products-controls {
+  margin-top: 16px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cx-products-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  color: #0D1B3E;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(7, 20, 48, 0.04);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cx-products-ctrl-btn.is-icon {
+  width: 36px;
+  padding: 0;
+}
+
+.cx-products-ctrl-btn:hover {
+  background: #EFF7FE;
+  border-color: rgba(1, 112, 186, 0.32);
+  color: #0170BA;
+  transform: translateY(-1px);
+}
+
+.cx-products-ctrl-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Logo-only Featured Card (ScanX) & Redesigned Architectural Live Tag */
+.cx-product-card.is-featured.is-logo-only {
+  padding: 24px 28px;
+  justify-content: center;
+  align-items: center;
+}
+
+.cx-product-card.is-featured.is-logo-only .cx-product-card-body {
+  padding: 18px 4px 6px;
+  width: 100%;
+}
+
+.cx-product-card.is-featured.is-logo-only .cx-product-logo-svg {
+  max-width: 248px;
+  width: 100%;
+  height: auto;
+}
+
+.cx-product-live-tag {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #0170BA;
+  line-height: 1;
+}
+
+.cx-product-live-bar {
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #00A6FF 0%, #0170BA 100%);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Floating Product Tooltip — Redesigned Clean Architectural Editorial Popover
+   ========================================================================== */
+.cx-product-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+  width: min(376px, calc(100vw - 32px));
+  padding: 18px 22px 17px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #071430;
+  border: 1px solid rgba(7, 20, 48, 0.10);
+  box-shadow: 0 22px 48px rgba(7, 20, 48, 0.13), 0 4px 14px rgba(1, 112, 186, 0.07);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 8px, 0) scale(0.98);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.2s ease;
+}
+
+.cx-product-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.cx-product-tooltip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, #0170BA 0%, #1998DC 60%, #38BDF8 100%);
+}
+
+.cx-product-tooltip-arrow {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #FFFFFF;
+  border-right: 1px solid rgba(7, 20, 48, 0.10);
+  border-bottom: 1px solid rgba(7, 20, 48, 0.10);
+  transform: translateX(-50%) rotate(45deg);
+  bottom: -6px;
+  left: 50%;
+}
+
+.cx-product-tooltip.is-below .cx-product-tooltip-arrow {
+  bottom: auto;
+  top: -6px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid rgba(1, 112, 186, 0.22);
+  border-top: 1px solid rgba(1, 112, 186, 0.22);
+}
+
+.cx-product-tooltip-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.cx-product-tooltip-badge {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #0170BA;
+  line-height: 1.2;
+}
+
+.cx-product-tooltip-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #071430;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.cx-product-tooltip-desc {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13.2px;
+  line-height: 1.62;
+  color: #334155;
+  margin: 0;
+}
+
+.cx-product-tooltip-tagline {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(7, 20, 48, 0.07);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748B;
+  letter-spacing: 0.005em;
+}
+
+@media (max-width: 768px) {
+  .cx-product-card {
+    flex: 0 0 286px;
+    width: 286px;
+    min-height: 206px;
+    padding: 18px 20px;
+  }
+
+  .cx-product-card.is-featured.is-logo-only {
+    padding: 20px 22px;
+  }
+
+  .cx-product-card.is-featured.is-logo-only .cx-product-logo-svg {
+    max-width: 218px;
+  }
+
+  .cx-products-track {
+    gap: 16px;
+  }
+
+  .cx-products-title-svg-wrap {
+    max-width: 92vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-product-card,
+  .cx-product-logo-svg,
+  .cx-product-tooltip {
+    transition: none;
+  }
+}
