@@ -1,22 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 64" fill="none" role="img" aria-label="CodnestX Business Systems">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 68" fill="none" role="img" aria-label="By CodnestX Business Systems" overflow="visible">
   <defs>
     <linearGradient id="cxbs-x-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="48%" stop-color="#1998DC"/>
       <stop offset="100%" stop-color="#0170BA"/>
     </linearGradient>
-    <linearGradient id="cxbs-line-l" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#1998DC" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#1998DC" stop-opacity="0.95"/>
-    </linearGradient>
-    <linearGradient id="cxbs-line-r" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#1998DC" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#1998DC" stop-opacity="0"/>
-    </linearGradient>
   </defs>
-  <rect x="44" y="31" width="84" height="2.4" rx="1.2" fill="url(#cxbs-line-l)"/>
-  <text x="380" y="42" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="34" letter-spacing="-0.025em">
-    <tspan font-weight="800" font-style="italic" fill="#071430">Codnest</tspan><tspan font-weight="800" font-style="italic" fill="url(#cxbs-x-grad)">X</tspan><tspan font-weight="500" fill="#0D1B3E" letter-spacing="-0.015em">&#160;&#160;Business Systems</tspan>
+  <rect x="96" y="32.5" width="52" height="3" rx="1.5" fill="#1998DC"/>
+  <text x="440" y="45" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="35">
+    <tspan font-weight="500" fill="#071430" letter-spacing="-0.015em">By&#160;</tspan><tspan font-weight="800" font-style="italic" fill="#071430" letter-spacing="-0.03em">Codnest</tspan><tspan font-weight="800" font-style="italic" fill="url(#cxbs-x-grad)" letter-spacing="-0.02em">X</tspan><tspan font-weight="400" fill="#071430" letter-spacing="-0.015em">&#160;&#160;Business Systems</tspan>
   </text>
-  <rect x="632" y="31" width="84" height="2.4" rx="1.2" fill="url(#cxbs-line-r)"/>
+  <rect x="732" y="32.5" width="52" height="3" rx="1.5" fill="#1998DC"/>
 </svg>

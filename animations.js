@@ -121,8 +121,8 @@
     var lenis = null;
     if (hasLenis && !prefersReduced) {
       lenis = new window.Lenis({
-        lerp: 0.068,
-        wheelMultiplier: 0.9,
+        lerp: 0.082,
+        wheelMultiplier: 1.0,
         touchMultiplier: 1.35,
         smoothWheel: true,
         syncTouch: false,
@@ -147,6 +147,22 @@
           requestAnimationFrame(rafLoop);
         }
         requestAnimationFrame(rafLoop);
+      }
+    }
+
+
+    // Pause off-screen infinite CSS animations to eliminate background compositor overhead
+    if ("IntersectionObserver" in window) {
+      var perfTargets = document.querySelectorAll(
+        "#hero-section, .featured-business-section, #trusted-section, #cx-cta-section, #bottom-footer"
+      );
+      if (perfTargets.length) {
+        var perfIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle("cx-offscreen", !entry.isIntersecting);
+          });
+        }, { rootMargin: "220px 0px" });
+        perfTargets.forEach(function (el) { perfIO.observe(el); });
       }
     }
 
@@ -1666,11 +1682,16 @@
         parent.insertBefore(wrap, globeLayer); wrap.appendChild(globeLayer);
         }
       }
+      svg.querySelectorAll("filter").forEach(function (f) { f.remove(); });
+      svg.querySelectorAll("[filter]").forEach(function (el) { el.removeAttribute("filter"); });
       var artRoot = svg.querySelector("g[clip-path]");
       if (artRoot) Array.from(artRoot.children).forEach(function (layer) {
         if (layer.tagName !== "g" || layer.querySelector("[aria-label], image")) return;
         var box = safeGetBBox(layer);
-        if (box && box.width > 0 && box.width < 300 && box.height > 0 && box.height < 300) layer.classList.add("cx-workflow-orbit-icon");
+        if (box && box.width > 0 && box.width < 300 && box.height > 0 && box.height < 300) {
+          layer.classList.add("cx-workflow-orbit-icon");
+          layer.dataset.cxOrigTransform = layer.getAttribute("transform") || "";
+        }
       });
       applyWorkflowTextTheme(svg);
       } catch (e) {}
@@ -1718,17 +1739,8 @@
 
         prepareFrozenWorkflow(frozenSvg);
 
-        // Animate frozenSvg 3D orb while frozenSvg is visible (offline / pre-load fallback)
+        // Orb & sub-circles are strictly scroll-driven (zero idle auto-spinning)
         var frozenOrbImg = frozenSvg.querySelector('image[width="775px"]');
-        var frozenOrbAngle = 0;
-        if (frozenOrbImg && hasGSAP && !prefersReduced) {
-          window.gsap.ticker.add(function (time, deltaTime) {
-            if (!isLottieInView || document.hidden || frozenSvg.style.display === "none") return;
-            var dt = Math.min(0.05, (deltaTime || 16.67) / 1000);
-            frozenOrbAngle = (frozenOrbAngle + 28 * dt) % 360;
-            frozenOrbImg.setAttribute("transform", "rotate(" + frozenOrbAngle.toFixed(2) + " 387.5 382.5)");
-          });
-        }
 
         // Helper: remap [r, g, b] in 0..1 float space from DianApps purple/indigo/orange to CodnestX Blue
         function remapUnitRgb(r, g, b) {
@@ -2039,11 +2051,11 @@
             cachedWfPillEls = Array.prototype.slice.call(wfOverlayEl.querySelectorAll(".cx-wf-live-pill"));
           }
 
-          // Smooth exit handoff near end of non-final stages so next stage enters cleanly
+          // Smooth exit handoff ONLY after an extra scroll-dwell buffer past the last pill (0.72 -> 0.91 hold, 0.91 -> 1.00 exit)
           var exitFactor = 1;
           var exitLiftY = 0;
-          if (clamped < CX_WF_STAGES.length - 1 && lp > 0.88) {
-            var exT = easeOutCubic((lp - 0.88) / 0.12);
+          if (clamped < CX_WF_STAGES.length - 1 && lp > 0.91) {
+            var exT = easeOutCubic((lp - 0.91) / 0.09);
             exitFactor = 1 - exT * 0.82;
             exitLiftY = -14 * exT;
           }
@@ -2053,43 +2065,47 @@
             cachedWfCardEl.style.transform = "translate3d(0," + exitLiftY.toFixed(2) + "px,0)";
           }
 
-          // 1) Progressive Badge reveal — 60% slower (0.00 -> 0.224)
+          // 1) Progressive Badge reveal
           if (cachedWfBadgeEl) {
-            var bRaw = clamped === 0 ? Math.max(0.92, lp / 0.16) : (lp / 0.224);
+            var bRaw = clamped === 0 ? Math.max(0.92, lp / 0.14) : (lp / 0.18);
             var bE = easeOutCubic(bRaw);
             cachedWfBadgeEl.style.opacity = bE.toFixed(3);
             cachedWfBadgeEl.style.transform = "translate3d(0," + ((1 - bE) * 20).toFixed(2) + "px,0)";
           }
 
-          // 2) Progressive Heading reveal — 60% slower (0.08 -> 0.384)
+          // 2) Progressive Heading reveal
           if (cachedWfTitleEl) {
-            var tRaw = clamped === 0 ? Math.max(0.28, (lp - 0.016) / 0.288) : ((lp - 0.08) / 0.304);
+            var tRaw = clamped === 0 ? Math.max(0.28, (lp - 0.014) / 0.24) : ((lp - 0.06) / 0.24);
             var tE = easeOutCubic(tRaw);
             cachedWfTitleEl.style.opacity = tE.toFixed(3);
             cachedWfTitleEl.style.transform = "translate3d(0," + ((1 - tE) * 28).toFixed(2) + "px,0) scale(" + (0.975 + 0.025 * tE).toFixed(3) + ")";
           }
 
-          // 3) Progressive Description reveal — 60% slower (0.22 -> 0.54)
+          // 3) Progressive Description reveal
           if (cachedWfDescEl) {
-            var dRaw = clamped === 0 ? ((lp - 0.11) / 0.32) : ((lp - 0.22) / 0.32);
+            var dRaw = clamped === 0 ? ((lp - 0.09) / 0.25) : ((lp - 0.15) / 0.25);
             var dE = easeOutCubic(dRaw);
             cachedWfDescEl.style.opacity = dE.toFixed(3);
             cachedWfDescEl.style.transform = "translate3d(0," + ((1 - dE) * 24).toFixed(2) + "px,0)";
           }
 
-          // 4) Progressive Blue Pills reveal sequentially — 60% slower fade windows (0.34 -> 0.86)
+          // 4) Silky scroll-driven staggered pill reveal — last pill completes at lp=0.72, leaving a clean 0.72->0.91 scroll hold before the next category
           var count = cachedWfPillEls.length;
           if (count > 0) {
-            var spanStart = clamped === 0 ? 0.26 : 0.34;
-            var spanEnd = 0.86;
-            var stepSpan = (spanEnd - spanStart) / count;
-            var pillFadeWindow = Math.max(0.176, stepSpan * 1.84);
+            var spanStart = clamped === 0 ? 0.12 : 0.20;
+            var lastPillDone = 0.72;
+            var pillFadeWindow = 0.14;
+            var lastStart = lastPillDone - pillFadeWindow;
+            var stepSpan = count > 1 ? (lastStart - spanStart) / (count - 1) : 0;
             for (var i = 0; i < count; i++) {
               var pStart = spanStart + i * stepSpan;
-              var pE = easeOutCubic((lp - pStart) / pillFadeWindow);
+              var pRaw = Math.max(0, Math.min(1, (lp - pStart) / pillFadeWindow));
+              var pE = 1 - Math.pow(1 - pRaw, 4); // easeOutQuart for buttery deceleration
               var el = cachedWfPillEls[i];
+              var yOff = (1 - pE) * 26;
+              var sc = 0.90 + 0.10 * pE;
               el.style.opacity = pE.toFixed(3);
-              el.style.transform = "translate3d(0," + ((1 - pE) * 18).toFixed(2) + "px,0) scale(" + (0.92 + 0.08 * pE).toFixed(3) + ")";
+              el.style.transform = "translate3d(0," + yOff.toFixed(2) + "px,0) scale(" + sc.toFixed(3) + ")";
             }
           }
         }
@@ -2108,7 +2124,15 @@
         renderWfStage(0, 0.0);
 
         var workflowST = null;
+        var fallbackST = null;
         var workflowLerpRaf = null;
+
+        function killFallbackWorkflowST() {
+          if (fallbackST) {
+            try { fallbackST.kill(); } catch (e) {}
+            fallbackST = null;
+          }
+        }
 
         function applyProgressivePills(svg, progress) {
           syncWorkflowVisualsFromProgress(progress);
@@ -2116,6 +2140,7 @@
 
         function bindWorkflowScrollScrub(anim, isDesktopAnim) {
           if (!anim || !hasGSAP || !hasST || prefersReduced) return;
+          killFallbackWorkflowST();
           if (workflowST) {
             try { workflowST.kill(); } catch (e) {}
             workflowST = null;
@@ -2148,9 +2173,9 @@
             var dt = lastTickTs ? Math.min(0.05, Math.max(0.004, (now - lastTickTs) / 1000)) : 0.0167;
             lastTickTs = now;
             var diff = targetFrame - drawnFrame;
-            if (Math.abs(diff) > 0.02) {
-              // Delta-time normalized snappy catch-up so orb and data stay 100% locked with zero lag
-              var factor = 1 - Math.exp(-18 * dt);
+            if (Math.abs(diff) > 0.008) {
+              // Silky delta-time damped scroll interpolation (stops completely when scroll settles)
+              var factor = 1 - Math.exp(-11 * dt);
               drawnFrame += diff * factor;
               var renderedProgress = Math.max(0, Math.min(1, (drawnFrame - startFrame) / spanFrames));
               try {
@@ -2190,22 +2215,74 @@
           });
         }
 
-        // Also scrub frozenSvg orb on scroll as fallback if lottie-web CDN is unavailable
-        if (frozenOrbImg && hasGSAP && hasST && !prefersReduced) {
+        // Pinned fallback scrub on frozenSvg if lottie-web CDN or workflow JSON is unavailable
+        function bindFallbackWorkflowScrub() {
+          if (!frozenOrbImg || !hasGSAP || !hasST || prefersReduced || workflowST) return;
+          killFallbackWorkflowST();
           var fallbackSection = document.getElementById("ai-engine-section") || lottieWrapper;
-          window.ScrollTrigger.create({
-            trigger: fallbackSection,
-            start: "top bottom",
-            end: "bottom top",
+          var isDesktopFb = window.innerWidth >= 769;
+          var fbOrbitIcons = Array.prototype.slice.call(frozenSvg.querySelectorAll(".cx-workflow-orbit-icon"));
+          var fbTargetP = 0;
+          var fbDrawnP = 0;
+          var fbRaf = null;
+          var fbLastTs = 0;
+
+          function applyFallbackProgress(p) {
+            if (frozenSvg.style.display === "none") return;
+            var deg = p * 360;
+            frozenOrbImg.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 387.5 382.5)");
+            if (fbOrbitIcons.length) {
+              var orbitDeg = p * 160;
+              var totalIcons = fbOrbitIcons.length;
+              fbOrbitIcons.forEach(function (ic, idx) {
+                var origT = ic.dataset.cxOrigTransform !== undefined ? ic.dataset.cxOrigTransform : (ic.getAttribute("transform") || "");
+                ic.setAttribute("transform", "rotate(" + orbitDeg.toFixed(2) + " 60 700) " + origT);
+                var centerP = totalIcons > 1 ? idx / (totalIcons - 1) : 0;
+                var dist = Math.abs(p - centerP) * (totalIcons - 1);
+                var op = dist <= 1 ? (1 - dist * 0.58) : Math.max(0, 0.42 * (2 - dist));
+                ic.setAttribute("opacity", op.toFixed(3));
+              });
+            }
+            syncWorkflowVisualsFromProgress(p);
+          }
+
+          function tickFallback(now) {
+            var dt = fbLastTs ? Math.min(0.05, Math.max(0.004, (now - fbLastTs) / 1000)) : 0.0167;
+            fbLastTs = now;
+            var diff = fbTargetP - fbDrawnP;
+            if (Math.abs(diff) > 0.0004) {
+              fbDrawnP += diff * (1 - Math.exp(-11 * dt));
+              applyFallbackProgress(fbDrawnP);
+              fbRaf = requestAnimationFrame(tickFallback);
+            } else {
+              fbDrawnP = fbTargetP;
+              applyFallbackProgress(fbDrawnP);
+              fbRaf = null;
+              fbLastTs = 0;
+            }
+          }
+
+          applyFallbackProgress(0);
+          fallbackST = window.ScrollTrigger.create({
+            trigger: isDesktopFb ? fallbackSection : lottieWrapper,
+            start: isDesktopFb ? "top top" : "top 80%",
+            end: isDesktopFb ? "+=520%" : "bottom 20%",
+            pin: isDesktopFb ? fallbackSection : false,
+            pinSpacing: isDesktopFb,
+            anticipatePin: 1,
             scrub: true,
+            invalidateOnRefresh: true,
             onUpdate: function (self) {
               if (frozenSvg.style.display === "none") return;
-              var deg = self.progress * 360;
-              frozenOrbImg.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 387.5 382.5)");
-              syncWorkflowVisualsFromProgress(self.progress);
+              fbTargetP = self.progress;
+              if (!fbRaf) {
+                fbLastTs = 0;
+                fbRaf = requestAnimationFrame(tickFallback);
+              }
             }
           });
         }
+        bindFallbackWorkflowScrub();
 
         var mountLottie = function () {
           if (!window.lottie) return;
@@ -2258,6 +2335,8 @@
               if (mountEl) mountEl.remove();
               mountEl = null;
               frozenSvg.style.display = "";
+              bindFallbackWorkflowScrub();
+              if (hasST) { try { window.ScrollTrigger.refresh(); } catch (e) {} }
             });
           }
 
@@ -2300,6 +2379,8 @@
                 if (mountEl) mountEl.remove();
                 mountEl = null;
                 frozenSvg.style.display = "";
+                bindFallbackWorkflowScrub();
+                if (hasST) { try { window.ScrollTrigger.refresh(); } catch (e) {} }
               });
           }
         };

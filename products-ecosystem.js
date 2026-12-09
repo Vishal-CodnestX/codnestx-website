@@ -1,8 +1,9 @@
 /* ==========================================================================
-   CodnestX Business Systems — Auto-Scrolling Product Slider & Hover Tooltip
-   - Centers ScanX in the viewport on initial load
-   - Smooth 60/120fps infinite auto-scroll with pause on hover/focus/toggle
-   - Unclipped floating tooltip ("toolkit") following hovered/focused card
+   CodnestX Business Systems — Instant-Start Product Slider (Zero Off-Screen rAF)
+   - Centers ScanX in viewport on load and begins gliding immediately
+   - Native scrollLeft positioning (zero wide-layer GPU texture downscaling/blur)
+   - Stops rAF completely when off-screen or paused
+   - Minimal 3-line popover on ScanX only (no hover tooltips on upcoming cards)
    ========================================================================== */
 (function () {
   function initProductsEcosystem() {
@@ -15,7 +16,6 @@
     var tooltip = document.getElementById("cx-product-tooltip");
     if (!viewport || !track) return;
 
-    // Duplicate the base set of 5 cards into 3 seamless cycles (left, middle, right)
     var baseCards = Array.prototype.slice.call(track.children);
     var baseCount = baseCards.length;
     if (!baseCount) return;
@@ -40,23 +40,31 @@
     }) || middleCards[Math.floor(baseCount / 2)];
 
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var baseSpeed = reducedMotion ? 0 : 34; // px/sec silky auto-scroll
-    var currentSpeed = 0;
-    var targetSpeed = baseSpeed;
+    var baseSpeed = reducedMotion ? 0 : 36;
+    var currentSpeed = baseSpeed;
     var userPaused = reducedMotion;
     var hoverPaused = false;
-    var holdUntil = performance.now() + 1400; // brief beat with ScanX dead-center first
-    var isVisibleInView = true;
+    var holdUntil = 0;
+    var rectInit = section.getBoundingClientRect();
+    var isVisibleInView = rectInit.top < (window.innerHeight + 320) && rectInit.bottom > -320;
+    var rafId = 0;
+    var lastTime = performance.now();
 
     var offset = 0;
     var cycleWidth = 0;
-    var lastTime = performance.now();
+    var lastAppliedX = null;
 
     function measureCycle() {
       if (allCards.length < baseCount * 2) return 0;
-      var firstMid = allCards[baseCount];
-      var firstRight = allCards[baseCount * 2];
-      return firstRight.offsetLeft - firstMid.offsetLeft;
+      return allCards[baseCount * 2].offsetLeft - allCards[baseCount].offsetLeft;
+    }
+
+    function applyScroll() {
+      var px = Math.round(offset);
+      if (px === lastAppliedX) return;
+      lastAppliedX = px;
+      viewport.scrollLeft = px;
+      if (typeof syncHoverFromPointer === 'function' && pointerInsideViewport) syncHoverFromPointer();
     }
 
     function centerOnFeatured() {
@@ -65,65 +73,63 @@
       var vpWidth = viewport.clientWidth;
       var cardCenter = featuredCard.offsetLeft + featuredCard.offsetWidth / 2;
       offset = cardCenter - vpWidth / 2;
-      applyTransform();
+      lastAppliedX = null;
+      applyScroll();
     }
 
     function normalizeOffset() {
       if (!cycleWidth) return;
-      // Keep offset inside the middle cycle [cycleWidth * 0.5, cycleWidth * 1.5]
       while (offset >= cycleWidth * 1.5) offset -= cycleWidth;
       while (offset < cycleWidth * 0.5) offset += cycleWidth;
     }
 
-    function applyTransform() {
-      track.style.transform = "translate3d(" + (-offset).toFixed(2) + "px, 0, 0)";
-    }
-
-    // Controls
     var btnPrev = section.querySelector("[data-cx-products-prev]");
     var btnNext = section.querySelector("[data-cx-products-next]");
     var btnToggle = section.querySelector("[data-cx-products-toggle]");
     var toggleLabel = btnToggle ? btnToggle.querySelector("span") : null;
     var nudgeAnim = null;
 
+    function ensureRunning() {
+      if (rafId) return;
+      if (document.hidden) return;
+      if (!nudgeAnim && (!isVisibleInView || (userPaused && Math.abs(currentSpeed) <= 0.08))) return;
+      if (!userPaused && !hoverPaused && performance.now() >= holdUntil && currentSpeed < baseSpeed * 0.5) {
+        currentSpeed = baseSpeed;
+      }
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+
     function updateToggleUI() {
       if (!btnToggle) return;
       btnToggle.setAttribute("aria-pressed", String(userPaused));
-      if (toggleLabel) {
-        toggleLabel.textContent = userPaused ? "Resume auto-scroll" : "Pause auto-scroll";
-      }
+      if (toggleLabel) toggleLabel.textContent = userPaused ? "Resume" : "Pause";
       var iconPause = btnToggle.querySelector(".cx-icon-pause");
       var iconPlay = btnToggle.querySelector(".cx-icon-play");
       if (iconPause) iconPause.style.display = userPaused ? "none" : "inline-block";
       if (iconPlay) iconPlay.style.display = userPaused ? "inline-block" : "none";
+      if (!userPaused) ensureRunning();
     }
 
     function nudgeBy(deltaPx) {
       if (!cycleWidth) cycleWidth = measureCycle();
       var start = offset;
       var startT = performance.now();
-      var duration = 460;
-      holdUntil = Math.max(holdUntil, startT + duration + 600);
+      var duration = 380;
+      holdUntil = Math.max(holdUntil, startT + duration + 180);
       nudgeAnim = function (now) {
         var p = Math.min(1, (now - startT) / duration);
         var eased = 1 - Math.pow(1 - p, 3);
         offset = start + deltaPx * eased;
         normalizeOffset();
-        applyTransform();
+        applyScroll();
         if (p >= 1) nudgeAnim = null;
       };
+      ensureRunning();
     }
 
-    if (btnPrev) {
-      btnPrev.addEventListener("click", function () {
-        nudgeBy(-352);
-      });
-    }
-    if (btnNext) {
-      btnNext.addEventListener("click", function () {
-        nudgeBy(352);
-      });
-    }
+    if (btnPrev) btnPrev.addEventListener("click", function () { nudgeBy(-328); });
+    if (btnNext) btnNext.addEventListener("click", function () { nudgeBy(328); });
     if (btnToggle) {
       btnToggle.addEventListener("click", function () {
         userPaused = !userPaused;
@@ -132,50 +138,56 @@
       updateToggleUI();
     }
 
-    // Floating Tooltip ("Toolkit")
+    // Portal tooltip to document.body so position:fixed is never trapped in section stacking/transform
+    if (tooltip && tooltip.parentElement !== document.body) {
+      document.body.appendChild(tooltip);
+    }
+
+    // Minimal 2-Line Floating Tooltip (ScanX featured card ONLY)
     var activeTooltipCard = null;
+    var pointerInsideViewport = false;
+    var lastPointerX = -9999;
+    var lastPointerY = -9999;
     var ttTitle = tooltip ? tooltip.querySelector(".cx-product-tooltip-title") : null;
-    var ttBadge = tooltip ? tooltip.querySelector(".cx-product-tooltip-badge") : null;
     var ttDesc = tooltip ? tooltip.querySelector(".cx-product-tooltip-desc") : null;
-    var ttTagline = tooltip ? tooltip.querySelector(".cx-product-tooltip-tagline") : null;
     var ttArrow = tooltip ? tooltip.querySelector(".cx-product-tooltip-arrow") : null;
 
     function positionTooltip(card) {
       if (!tooltip || !card) return;
       var rect = card.getBoundingClientRect();
-      var ttRect = tooltip.getBoundingClientRect();
-      var ttW = ttRect.width || 356;
-      var ttH = ttRect.height || 156;
+      var ttW = tooltip.offsetWidth || 264;
+      var ttH = tooltip.offsetHeight || 74;
       var vw = window.innerWidth;
       var pad = 16;
-
       var centerX = rect.left + rect.width / 2;
       var left = Math.max(pad, Math.min(vw - ttW - pad, centerX - ttW / 2));
-
       var placeBelow = (window.innerHeight - rect.bottom) >= (ttH + 22);
-      var rawTop = placeBelow ? rect.bottom + 14 : rect.top - ttH - 14;
+      var rawTop = placeBelow ? rect.bottom + 12 : rect.top - ttH - 12;
       var top = Math.max(pad, Math.min(window.innerHeight - ttH - pad, rawTop));
-
       tooltip.classList.toggle("is-below", placeBelow);
       tooltip.style.left = Math.round(left) + "px";
       tooltip.style.top = Math.round(top) + "px";
-
       if (ttArrow) {
-        var arrowX = Math.max(24, Math.min(ttW - 24, centerX - left));
-        ttArrow.style.left = Math.round(arrowX) + "px";
+        ttArrow.style.left = Math.round(Math.max(20, Math.min(ttW - 20, centerX - left))) + "px";
       }
     }
 
     function showTooltip(card) {
-      if (!tooltip || !card) return;
-      activeTooltipCard = card;
-      if (ttTitle) ttTitle.textContent = card.getAttribute("data-product-title") || "";
-      if (ttBadge) ttBadge.textContent = card.getAttribute("data-product-badge") || "";
-      if (ttDesc) ttDesc.textContent = card.getAttribute("data-product-desc") || "";
-      if (ttTagline) {
-        var tag = card.getAttribute("data-product-tagline") || "";
-        ttTagline.textContent = tag;
-        ttTagline.style.display = tag ? "block" : "none";
+      if (!tooltip || !card || !card.hasAttribute("data-product-title")) return;
+      if (activeTooltipCard !== card) {
+        activeTooltipCard = card;
+        if (ttTitle) ttTitle.textContent = card.getAttribute("data-product-title") || "";
+        if (ttDesc) {
+          var rawDesc = card.getAttribute("data-product-desc") || "";
+          var lines = rawDesc.split("|").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 2);
+          ttDesc.textContent = "";
+          lines.forEach(function (lineText) {
+            var span = document.createElement("span");
+            span.className = "cx-product-tooltip-line";
+            span.textContent = lineText;
+            ttDesc.appendChild(span);
+          });
+        }
       }
       positionTooltip(card);
       tooltip.classList.add("is-visible");
@@ -183,50 +195,128 @@
     }
 
     function hideTooltip() {
+      if (!activeTooltipCard) return;
       activeTooltipCard = null;
       if (!tooltip) return;
       tooltip.classList.remove("is-visible");
       tooltip.setAttribute("aria-hidden", "true");
     }
 
-    allCards.forEach(function (card) {
-      card.addEventListener("mouseenter", function () {
+    function findCardAtPoint(x, y) {
+      if (x < 0 || y < 0) return null;
+      var vpRect = viewport.getBoundingClientRect();
+      if (x < vpRect.left || x > vpRect.right || y < vpRect.top || y > vpRect.bottom) return null;
+      for (var i = 0; i < allCards.length; i++) {
+        var r = allCards[i].getBoundingClientRect();
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+          return allCards[i];
+        }
+      }
+      return null;
+    }
+
+    function syncHoverFromPointer() {
+      if (!pointerInsideViewport) return;
+      var hoveredCard = findCardAtPoint(lastPointerX, lastPointerY);
+      if (hoveredCard) {
         hoverPaused = true;
-        showTooltip(card);
+        if (hoveredCard.classList.contains("is-featured")) {
+          showTooltip(hoveredCard);
+        } else {
+          hideTooltip();
+        }
+      } else {
+        if (hoverPaused) {
+          hoverPaused = false;
+          ensureRunning();
+        }
+        hideTooltip();
+      }
+    }
+
+    viewport.addEventListener("pointermove", function (e) {
+      pointerInsideViewport = true;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      syncHoverFromPointer();
+    }, { passive: true });
+
+    viewport.addEventListener("pointerleave", function () {
+      pointerInsideViewport = false;
+      hoverPaused = false;
+      hideTooltip();
+      ensureRunning();
+    });
+
+    allCards.forEach(function (card) {
+      card.addEventListener("mouseenter", function (e) {
+        pointerInsideViewport = true;
+        if (typeof e.clientX === "number") {
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+        }
+        hoverPaused = true;
+        if (card.classList.contains("is-featured")) showTooltip(card);
       });
       card.addEventListener("mouseleave", function () {
         hoverPaused = false;
         hideTooltip();
+        ensureRunning();
       });
-      card.addEventListener("focus", function () {
-        hoverPaused = true;
-        showTooltip(card);
-      });
-      card.addEventListener("blur", function () {
-        hoverPaused = false;
-        hideTooltip();
-      });
+      if (card.classList.contains("is-featured")) {
+        card.addEventListener("focus", function () {
+          hoverPaused = true;
+          showTooltip(card);
+        });
+        card.addEventListener("blur", function () {
+          hoverPaused = false;
+          hideTooltip();
+          ensureRunning();
+        });
+      }
     });
 
+    // Reposition tooltip on page scroll if still hovered; hide if scrolled away
     window.addEventListener("scroll", function () {
-      if (activeTooltipCard) positionTooltip(activeTooltipCard);
+      if (!activeTooltipCard) return;
+      var r = activeTooltipCard.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) {
+        hideTooltip();
+        return;
+      }
+      if (pointerInsideViewport && lastPointerX >= 0) {
+        if (lastPointerX < r.left || lastPointerX > r.right || lastPointerY < r.top || lastPointerY > r.bottom) {
+          hoverPaused = false;
+          hideTooltip();
+          ensureRunning();
+          return;
+        }
+      }
+      positionTooltip(activeTooltipCard);
     }, { passive: true });
 
-    // Intersection observer so offscreen slider doesn't burn frames
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           isVisibleInView = entry.isIntersecting;
+          if (isVisibleInView) ensureRunning();
+          else hideTooltip();
         });
-      }, { rootMargin: "120px 0px" });
+      }, { rootMargin: "320px 0px" });
       io.observe(section);
+    } else {
+      isVisibleInView = true;
     }
 
-    // Center immediately and after fonts settle
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && isVisibleInView) ensureRunning();
+    });
+
     centerOnFeatured();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
-        centerOnFeatured();
+        if (!rafId) centerOnFeatured();
+        ensureRunning();
       });
     }
     var resizeTimer = null;
@@ -235,34 +325,43 @@
       resizeTimer = setTimeout(function () {
         centerOnFeatured();
         if (activeTooltipCard) positionTooltip(activeTooltipCard);
-      }, 120);
+      }, 150);
     });
 
     function tick(now) {
+      rafId = 0;
+      if (document.hidden) return;
       var dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
 
       if (nudgeAnim) {
         nudgeAnim(now);
-      } else if (isVisibleInView && cycleWidth > 0) {
-        var shouldRun = !userPaused && !hoverPaused && now >= holdUntil;
-        targetSpeed = shouldRun ? baseSpeed : 0;
-        currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 7);
-        if (Math.abs(currentSpeed) > 0.08) {
-          offset += currentSpeed * dt;
-          normalizeOffset();
-          applyTransform();
-        }
+        rafId = requestAnimationFrame(tick);
+        return;
       }
 
-      if (activeTooltipCard) {
-        positionTooltip(activeTooltipCard);
+      if (!isVisibleInView || cycleWidth <= 0) {
+        currentSpeed = 0;
+        return;
       }
 
-      requestAnimationFrame(tick);
+      var shouldRun = !userPaused && !hoverPaused && now >= holdUntil;
+      var targetSpeed = shouldRun ? baseSpeed : 0;
+      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 14);
+
+      if (Math.abs(currentSpeed) > 0.08) {
+        offset += currentSpeed * dt;
+        normalizeOffset();
+        applyScroll();
+        rafId = requestAnimationFrame(tick);
+      } else if (!userPaused && !hoverPaused && now < holdUntil) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        currentSpeed = 0;
+      }
     }
 
-    requestAnimationFrame(tick);
+    ensureRunning();
   }
 
   if (document.readyState === "loading") {
