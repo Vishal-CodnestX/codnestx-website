@@ -24,6 +24,6 @@ export function mountFeatureMotion(section) {
   window.addEventListener('pagehide', onPageHide, { once: true });
   window.addEventListener('pageshow', update);
   const cleanup = () => { destroy(); window.removeEventListener('pagehide', onPageHide); window.removeEventListener('pageshow', update); };
-  if (import.meta.hot) import.meta.hot.dispose(cleanup);
+  if (typeof import.meta !== 'undefined' && import.meta.hot) import.meta.hot.dispose(cleanup);
   return { cards, destroy: cleanup };
 }
