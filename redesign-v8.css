@@ -2221,69 +2221,6 @@
   color: #7DD3FC;
 }
 
-/* 2. Image 3 — Clean pre-footer badges & balanced spacing */
-.cx-prefooter-shell {
-  min-height: auto !important;
-  background: linear-gradient(180deg, #F8FBFF 0%, #EEF6FD 100%);
-  border-top: 1px solid rgba(1, 112, 186, 0.10);
-}
-.cx-prefooter-shell > div,
-.cx-prefooter-shell .bg-white {
-  background: transparent !important;
-}
-.cx-prefooter-shell .pt-10 {
-  padding-top: 28px !important;
-}
-.cx-prefooter-shell .pb-9 {
-  padding-bottom: 24px !important;
-}
-.cx-prefooter-shell .pb-\[50px\] {
-  padding-bottom: 34px !important;
-}
-.cx-prefooter-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(1, 112, 186, 0.14);
-  box-shadow: 0 4px 14px rgba(6, 8, 33, 0.04);
-  transition: transform 0.22s ease, border-color 0.22s ease;
-}
-.cx-prefooter-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(25, 152, 220, 0.36);
-}
-.cx-prefooter-badge-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: rgba(1, 112, 186, 0.08);
-  flex-shrink: 0;
-}
-.cx-prefooter-badge-copy {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-.cx-prefooter-badge-title {
-  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
-  font-size: 13px;
-  font-weight: 700;
-  color: #060821;
-}
-.cx-prefooter-badge-sub {
-  font-family: var(--font-sans, "Inter", sans-serif);
-  font-size: 11px;
-  font-weight: 500;
-  color: #475569;
-  margin-top: 2px;
-}
-
 /* 3. Image 4 — Footer theme ~10% lighter (rich dark navy, crisp contrast) */
 #bottom-footer.cx-footer-v3 {
   background:
@@ -2780,11 +2717,6 @@ body {
 #engineered-impact-section .cx-lsh-dots-bg {
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000000 18%, #000000 76%, transparent 100%) !important;
   mask-image: linear-gradient(180deg, transparent 0%, #000000 18%, #000000 76%, transparent 100%) !important;
-}
-
-.cx-prefooter-shell {
-  background: #F5FAFF !important;
-  border-top: none !important;
 }
 
 /* 7. Harmonized Obsidian-Navy Dark Surfaces */
@@ -6207,65 +6139,6 @@ html.lenis body {
   }
 }
 
-/* 2. Pre-footer Trust/Certification strip: crisp hairline architectural ledger (no puffy AI boxes) */
-.cx-prefooter-badge {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  padding: 6px 18px 6px 16px !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  border-left: 1px solid rgba(12, 31, 63, 0.14) !important;
-  box-shadow: none !important;
-  transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
-.cx-prefooter-badge:hover {
-  border-left-color: #0170BA !important;
-  transform: translateY(-2px) !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
-
-.cx-prefooter-badge-icon {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 8px !important;
-  background: transparent !important;
-  border: 1px solid rgba(12, 31, 63, 0.12) !important;
-  color: #060821 !important;
-  flex-shrink: 0 !important;
-  transition: color 0.26s ease, border-color 0.26s ease, background-color 0.26s ease !important;
-}
-
-.cx-prefooter-badge:hover .cx-prefooter-badge-icon {
-  color: #0170BA !important;
-  border-color: rgba(1, 112, 186, 0.35) !important;
-  background: rgba(1, 112, 186, 0.05) !important;
-}
-
-.cx-prefooter-badge-title {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 13.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
-  color: #060821 !important;
-  line-height: 1.2 !important;
-}
-
-.cx-prefooter-badge-sub {
-  font-family: "Inter", sans-serif !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.02em !important;
-  color: #64748B !important;
-  line-height: 1.3 !important;
-}
-
 /* 3. Problems We've Solved Live Card: 290px ring, 180px icons (+10%), Plus Jakarta Sans label, masked spring reveal */
 #problems-solved-section .cx-ps-c-ring-wrap {
   width: 290px !important;
@@ -7803,4 +7676,478 @@ html.lenis body {
     padding: 24px 18px !important;
     border-radius: 18px !important;
   }
+}
+
+/* ===== Locate-us pre-footer (scoped, tokens match animations.css) ===== */
+.cx-loc{
+  --cx-navy:#060821; --cx-body:#334155; --cx-muted:#546078;
+  --cx-blue:#1998DC; --cx-blue-deep:#0170BA; --cx-surface-alt:#F6FAFE;
+  --cx-border:rgba(6,8,33,.08);
+  --cx-shadow-surface:0 12px 32px -8px rgba(6,8,33,.07),0 2px 6px rgba(6,8,33,.03);
+  background:linear-gradient(180deg,#F8FBFF 0%,#EEF6FD 100%);
+  border-top:1px solid rgba(1,112,186,.10);
+  padding:44px 64px;
+  font-family:var(--font-sans,"Inter",sans-serif);
+  -webkit-font-smoothing:antialiased;
+}
+.cx-loc *{box-sizing:border-box}
+.cx-loc__inner{max-width:1312px;margin:0 auto}
+
+/* Row 1: logo + trust card */
+.cx-loc__top{display:flex;align-items:center;justify-content:space-between;gap:44px}
+.cx-loc__logo{width:207px;height:auto;display:block;flex:none}
+.cx-loc__trust{flex:1;display:flex;align-items:stretch;background:#fff;border:1px solid var(--cx-border);border-radius:16px;box-shadow:var(--cx-shadow-surface);overflow:hidden}
+.cx-loc__cell{flex:1;display:flex;align-items:center;gap:13px;padding:16px 18px;border-left:1px solid var(--cx-border);white-space:nowrap}
+.cx-loc__cell:first-child{border-left:0}
+.cx-loc__cell--sf{flex:0 0 132px;justify-content:center;padding:10px 14px;background:var(--cx-surface-alt)}
+.cx-loc__cell--sf img{height:60px;width:auto;display:block}
+.cx-loc__cell b{display:block;font-family:var(--font-display,"Plus Jakarta Sans",sans-serif);font-weight:700;font-size:14px;letter-spacing:-.01em;line-height:1.25;color:var(--cx-navy)}
+.cx-loc__cell span{display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:1.3;color:var(--cx-muted)}
+
+/* Icons: bare (no tile/box) */
+.cx-loc__glyph{width:34px;height:34px;flex:none;display:block;overflow:visible}
+.cx-loc__glyph--lg{width:46px;height:46px;margin-bottom:14px}
+
+/* Divider */
+.cx-loc__rule{height:1px;background:var(--cx-border);margin:36px 0}
+
+/* Row 2: two groups */
+.cx-loc__cols{display:grid;grid-template-columns:1fr 1px 1fr;gap:56px}
+.cx-loc__vr{background:var(--cx-border)}
+.cx-loc__h{margin:0 0 24px;font-family:var(--font-display,"Plus Jakarta Sans",sans-serif);font-weight:600;font-size:22px;letter-spacing:-.015em;color:var(--cx-navy)}
+.cx-loc__group{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cx-loc__group--l{grid-template-columns:1.25fr 1fr 1fr}
+.cx-loc__item h4{margin:0 0 6px;font-family:var(--font-display,"Plus Jakarta Sans",sans-serif);font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--cx-navy)}
+.cx-loc__item p{margin:0;font-size:14px;line-height:1.6;color:var(--cx-body)}
+.cx-loc__item p.is-muted{color:var(--cx-muted)}
+.cx-loc__item a{display:block;font-size:14px;line-height:1.6;font-weight:500;color:var(--cx-blue-deep);text-decoration:none;transition:color .22s ease}
+.cx-loc__item a:hover{color:var(--cx-blue)}
+.cx-loc__item a:focus-visible{outline:2px solid var(--cx-blue);outline-offset:3px;border-radius:4px}
+
+/* Responsive */
+@media (max-width:1180px){
+  .cx-loc__top{flex-direction:column;align-items:flex-start;gap:24px}
+  .cx-loc__trust{width:100%;flex-wrap:wrap}
+  .cx-loc__cell{flex:1 1 33.333%;border-top:1px solid var(--cx-border)}
+  .cx-loc__cell:nth-child(-n+3){border-top:0}
+  .cx-loc__cell:nth-child(4){border-left:0}
+  .cx-loc__cell--sf{flex:1 1 33.333%}
+}
+@media (max-width:900px){
+  .cx-loc{padding:44px 24px}
+  .cx-loc__cols{grid-template-columns:1fr;gap:36px}
+  .cx-loc__vr{display:none}
+}
+@media (max-width:600px){
+  .cx-loc{padding:36px 16px}
+  .cx-loc__cell,.cx-loc__cell--sf{flex:1 1 50%;white-space:normal;padding:14px 12px;gap:10px}
+  .cx-loc__glyph{width:30px;height:30px}
+  .cx-loc__cell:nth-child(n){border-top:1px solid var(--cx-border);border-left:1px solid var(--cx-border)}
+  .cx-loc__cell:nth-child(-n+2){border-top:0}
+  .cx-loc__cell:nth-child(odd){border-left:0}
+  .cx-loc__group,.cx-loc__group--l{grid-template-columns:1fr 1fr;gap:28px 20px}
+}
+
+/* Subtle hover zoom on trust strip badges */
+.cx-loc__cell{transition:background-color .22s ease}
+.cx-loc__cell > *{transition:transform .24s cubic-bezier(.22,1,.36,1);will-change:transform}
+.cx-loc__cell:hover{background:#F6FAFE}
+.cx-loc__cell--sf:hover{background:#EEF6FD}
+.cx-loc__cell:hover > *{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){
+  .cx-loc__cell,.cx-loc__cell > *{transition:none}
+  .cx-loc__cell:hover > *{transform:none}
+}
+
+/* ===== Problems We've Solved — Top Sticky Industry Stepper Rail ===== */
+#problems-solved-section .cx-ps-sticky-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+#problems-solved-section .cx-ps-dark-banner {
+  min-height: min(580px, calc(100vh - 178px));
+}
+.cx-ps-rail {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 2px 0;
+  gap: 0;
+}
+.cx-ps-rail-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 3px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-display, "Plus Jakarta Sans", "Inter", sans-serif);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: #546078;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    color 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cx-ps-rail-dia {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  display: block;
+  overflow: visible;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cx-ps-dia-shape {
+  stroke: #94A3B8;
+  fill: rgba(25, 152, 220, 0);
+  transition:
+    stroke 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cx-ps-rail-num {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  margin-right: -6px;
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0170BA;
+  font-variant-numeric: tabular-nums;
+  transition:
+    max-width 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-right 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cx-ps-rail-step.is-done {
+  color: #2B3B56;
+}
+.cx-ps-rail-step.is-done .cx-ps-dia-shape {
+  stroke: #1998DC;
+  fill: #1998DC;
+}
+.cx-ps-rail-step:not(.is-active):hover {
+  color: #060821;
+  transform: translateY(-1px);
+}
+.cx-ps-rail-step:not(.is-active):hover .cx-ps-dia-shape {
+  stroke: #1998DC;
+}
+.cx-ps-rail-step.is-active {
+  padding: 7px 14px 7px 11px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F9FF 100%);
+  border-color: rgba(25, 152, 220, 0.42);
+  color: #060821;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -5px rgba(25, 152, 220, 0.28), 0 1px 3px rgba(6, 8, 33, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.cx-ps-rail-step.is-active .cx-ps-rail-dia {
+  transform: scale(1.1);
+}
+.cx-ps-rail-step.is-active .cx-ps-dia-shape {
+  stroke: #1998DC;
+  fill: #1998DC;
+}
+.cx-ps-rail-step.is-active .cx-ps-rail-num {
+  max-width: 30px;
+  opacity: 1;
+  margin-right: 0;
+}
+.cx-ps-rail-step:focus-visible {
+  outline: 2px solid #1998DC;
+  outline-offset: 2px;
+}
+
+/* Progressive scroll-filled dashed connector between steps (silky damped fill) */
+.cx-ps-rail-conn {
+  position: relative;
+  flex: 1 1 10px;
+  min-width: 10px;
+  height: 1.5px;
+  margin: 0 5px;
+  background-image: repeating-linear-gradient(90deg, rgba(100, 116, 139, 0.30) 0 4px, transparent 4px 8px);
+  background-size: 8px 1.5px;
+  background-repeat: repeat-x;
+  overflow: hidden;
+}
+.cx-ps-rail-conn-fill {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, #0170BA 0 4px, transparent 4px 8px);
+  background-size: 8px 1.5px;
+  background-repeat: repeat-x;
+  clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0);
+  transition: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
+}
+.cx-ps-rail-conn.is-done .cx-ps-rail-conn-fill {
+  background-image: repeating-linear-gradient(90deg, #1998DC 0 4px, transparent 4px 8px);
+}
+@media (max-width: 1280px) {
+  .cx-ps-rail {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .cx-ps-rail-conn {
+    flex: 0 0 14px;
+    margin: 0 4px;
+  }
+}
+@media (max-width: 640px) {
+  .cx-ps-rail {
+    gap: 6px;
+  }
+  .cx-ps-rail-conn {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-ps-rail-step,
+  .cx-ps-rail-dia,
+  .cx-ps-dia-shape,
+  .cx-ps-rail-num,
+  .cx-ps-rail-conn-fill {
+    transition: none;
+  }
+}
+
+
+/* ============================================================================
+   CODNESTX AMBIENT LOGO-GRADIENT CANVAS (Subtle Hero-Matched Brand Washes)
+   Uses only CodnestX logo palette (#1998DC, #0170BA, #38BDF8, #7DD3FC) over
+   seamless #F5FAFF section edges. Dark surfaces, cards, layout, and sticky
+   overflow behavior remain untouched.
+   ============================================================================ */
+
+/* 1. KPI & Impact Bento — flows gently from Hero's right-side sky wash */
+#kpi-bento-section {
+  background:
+    radial-gradient(50% 62% at 8% 40%, rgba(25, 152, 220, 0.16) 0%, rgba(1, 112, 186, 0.04) 44%, transparent 70%),
+    radial-gradient(46% 54% at 92% 68%, rgba(56, 189, 248, 0.14) 0%, rgba(25, 152, 220, 0.03) 46%, transparent 70%),
+    linear-gradient(180deg, #F5FAFF 0%, #EEF7FE 50%, #F5FAFF 100%) !important;
+}
+
+/* 2. Business Systems — alternating right-top / left-bottom logo blue mist */
+#business-systems-section.cx-systems {
+  background:
+    radial-gradient(52% 48% at 88% 22%, rgba(25, 152, 220, 0.16) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 72%),
+    radial-gradient(48% 52% at 10% 78%, rgba(1, 112, 186, 0.11) 0%, rgba(25, 152, 220, 0.03) 44%, transparent 70%),
+    radial-gradient(40% 44% at 74% 52%, rgba(125, 211, 252, 0.13) 0%, transparent 66%),
+    linear-gradient(180deg, #F5FAFF 0%, #F1F8FE 50%, #F5FAFF 100%) !important;
+}
+
+/* 3. Products Ecosystem — airy left cyan & right brand blue wash */
+#products-ecosystem-section.cx-products-section {
+  background:
+    radial-gradient(48% 58% at 16% 46%, rgba(56, 189, 248, 0.16) 0%, rgba(25, 152, 220, 0.04) 46%, transparent 70%),
+    radial-gradient(46% 54% at 86% 56%, rgba(25, 152, 220, 0.14) 0%, rgba(1, 112, 186, 0.03) 45%, transparent 70%),
+    linear-gradient(180deg, #F5FAFF 0%, #EDF6FE 52%, #F5FAFF 100%) !important;
+}
+#products-ecosystem-section .cx-products-stage::before {
+  background: linear-gradient(90deg, rgba(239, 247, 254, 0.92) 0%, rgba(239, 247, 254, 0) 100%);
+}
+#products-ecosystem-section .cx-products-stage::after {
+  background: linear-gradient(270deg, rgba(239, 247, 254, 0.92) 0%, rgba(239, 247, 254, 0) 100%);
+}
+
+/* 4. Problems Solved (tall sticky scroll) — soft alternating blooms down the scroll */
+#problems-solved-section.cx-ps-section {
+  background:
+    radial-gradient(50% 18% at 88% 10%, rgba(25, 152, 220, 0.16) 0%, rgba(56, 189, 248, 0.04) 46%, transparent 72%),
+    radial-gradient(48% 20% at 12% 36%, rgba(56, 189, 248, 0.15) 0%, rgba(25, 152, 220, 0.04) 46%, transparent 72%),
+    radial-gradient(50% 20% at 90% 62%, rgba(1, 112, 186, 0.12) 0%, rgba(25, 152, 220, 0.03) 45%, transparent 72%),
+    radial-gradient(48% 18% at 14% 88%, rgba(25, 152, 220, 0.15) 0%, rgba(56, 189, 248, 0.04) 46%, transparent 72%),
+    linear-gradient(180deg, #F5FAFF 0%, #F0F8FE 26%, #F6FBFF 54%, #EEF7FE 82%, #F5FAFF 100%) !important;
+  overflow: visible !important;
+}
+
+/* 5. Trusted Portfolio & 3D Case Deck */
+#trusted-section.cx-deck3d-section {
+  background:
+    radial-gradient(52% 54% at 84% 28%, rgba(25, 152, 220, 0.17) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 70%),
+    radial-gradient(46% 52% at 12% 76%, rgba(56, 189, 248, 0.13) 0%, rgba(1, 112, 186, 0.03) 46%, transparent 70%),
+    linear-gradient(180deg, #F5FAFF 0%, #EEF7FE 54%, #F5FAFF 100%) !important;
+}
+
+/* 6. Workflow Engine (04) */
+#ai-engine-section {
+  background:
+    radial-gradient(48% 54% at 14% 44%, rgba(25, 152, 220, 0.16) 0%, rgba(1, 112, 186, 0.04) 46%, transparent 70%),
+    radial-gradient(46% 50% at 88% 24%, rgba(56, 189, 248, 0.14) 0%, rgba(25, 152, 220, 0.03) 46%, transparent 70%),
+    linear-gradient(180deg, #F5FAFF 0%, #EFF7FE 50%, #F5FAFF 100%) !important;
+}
+
+/* 7. Light outer canvas around Dark CTA card (dark card itself unchanged) */
+#cx-cta-section.cx-dark-cta-section {
+  background:
+    radial-gradient(56% 68% at 50% 52%, rgba(25, 152, 220, 0.12) 0%, transparent 70%),
+    radial-gradient(42% 54% at 14% 40%, rgba(56, 189, 248, 0.10) 0%, transparent 66%),
+    #F5FAFF !important;
+}
+
+/* 8. Engineered for Impact (3D Layer Stack) */
+#engineered-impact-section.cx-ls-section {
+  background: #F5FAFF !important;
+}
+#engineered-impact-section #hero-3d.cx-lsh-section.cx-lsh-v2 {
+  background:
+    radial-gradient(54% 52% at 76% 42%, rgba(25, 152, 220, 0.18) 0%, rgba(1, 112, 186, 0.06) 46%, transparent 70%),
+    radial-gradient(44% 48% at 10% 24%, rgba(56, 189, 248, 0.12) 0%, rgba(25, 152, 220, 0.03) 45%, transparent 68%),
+    linear-gradient(180deg, #F5FAFF 0%, #EEF7FE 55%, #F5FAFF 100%) !important;
+}
+
+/* 9. Pre-Footer Locate Us band */
+.cx-loc {
+  background:
+    radial-gradient(48% 68% at 86% 20%, rgba(25, 152, 220, 0.15) 0%, rgba(56, 189, 248, 0.04) 48%, transparent 72%),
+    radial-gradient(46% 62% at 14% 86%, rgba(56, 189, 248, 0.13) 0%, rgba(1, 112, 186, 0.03) 48%, transparent 72%),
+    linear-gradient(180deg, #F5FAFF 0%, #EAF4FD 100%) !important;
+}
+
+
+/* ============================================================================
+   FOOTER EXECUTIVE SIGNAL STRIP — FROSTED SKY-BLUE LIGHT THEME (Footer stays dark)
+   ============================================================================ */
+#bottom-footer.cx-footer-v3 .cx-footer-signal-bar {
+  background:
+    radial-gradient(62% 140% at 12% 0%, rgba(125, 211, 252, 0.34) 0%, transparent 62%),
+    radial-gradient(54% 130% at 90% 100%, rgba(25, 152, 220, 0.22) 0%, transparent 64%),
+    linear-gradient(135deg, #DDEFFA 0%, #CEE6F8 52%, #C3E1F6 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.52) !important;
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-bar:hover {
+  background:
+    radial-gradient(62% 140% at 12% 0%, rgba(125, 211, 252, 0.42) 0%, transparent 62%),
+    radial-gradient(54% 130% at 90% 100%, rgba(25, 152, 220, 0.26) 0%, transparent 64%),
+    linear-gradient(135deg, #E3F2FB 0%, #D4EAFA 52%, #C9E5F8 100%) !important;
+  border-color: rgba(125, 211, 252, 0.74) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-readout {
+  border-left-color: #0170BA !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-key {
+  color: #060821 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-slash {
+  color: rgba(6, 8, 33, 0.30) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-val {
+  color: #0162A6 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-note {
+  color: #294361 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric strong {
+  color: #060821 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric:hover strong {
+  color: #0162A6 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric span {
+  color: #294361 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric-div {
+  background: rgba(6, 8, 33, 0.16) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta {
+  background: linear-gradient(135deg, #060821 0%, #0C2552 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 22px -8px rgba(6, 8, 33, 0.40) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta:hover {
+  background: linear-gradient(135deg, #0170BA 0%, #1998DC 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 12px 26px -8px rgba(1, 112, 186, 0.48) !important;
+}
+
+/* ============================================================================
+   GPU COMPOSITING & SCROLL SMOOTHNESS OPTIMIZATIONS
+   Zero layout or visual changes; isolates repaint/layout boundaries and eases
+   fixed-header backdrop compositing overhead during 60fps scrolling.
+   ============================================================================ */
+#kpi-bento-section,
+#business-systems-section,
+#products-ecosystem-section,
+#trusted-section,
+#cx-cta-section,
+.cx-loc,
+#bottom-footer {
+  contain: layout style;
+}
+#problems-solved-section .cx-ps-sticky-col {
+  will-change: transform;
+}
+#problems-solved-section .cx-ps-visual-card {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+
+/* ============================================================================
+   FOOTER WORDMARK FADE & TIGHTER VERTICAL SPACING (Footer only)
+   ============================================================================ */
+#bottom-footer.cx-footer-v3 {
+  padding: 32px 24px 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-bar {
+  margin-bottom: 28px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-main {
+  gap: 28px !important;
+  padding-bottom: 26px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-bottom {
+  padding-top: 16px !important;
+  padding-bottom: 4px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-watermark {
+  margin-top: 12px !important;
+  padding-top: 0 !important;
+  margin-bottom: -0.14em !important;
+  line-height: 0.82 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-fw-wordmark {
+  line-height: 0.82 !important;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.80) 34%, rgba(0, 0, 0, 0.22) 72%, rgba(0, 0, 0, 0) 100%) !important;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.80) 34%, rgba(0, 0, 0, 0.22) 72%, rgba(0, 0, 0, 0) 100%) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-fw-base {
+  background: linear-gradient(
+    180deg,
+    rgba(226, 240, 254, 0.36) 0%,
+    rgba(148, 194, 232, 0.16) 46%,
+    rgba(148, 194, 232, 0.02) 86%,
+    transparent 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+#bottom-footer.cx-footer-v3 .cx-fw-x {
+  background: linear-gradient(
+    180deg,
+    rgba(125, 211, 252, 0.78) 0%,
+    rgba(25, 152, 220, 0.36) 48%,
+    rgba(1, 112, 186, 0.05) 86%,
+    transparent 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
 }

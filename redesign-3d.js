@@ -1411,6 +1411,21 @@
       });
     });
 
+    var railEls = Array.prototype.slice.call(document.querySelectorAll("#problems-solved-section .cx-ps-rail-step"));
+    var railConns = Array.prototype.slice.call(document.querySelectorAll("#problems-solved-section .cx-ps-rail-conn"));
+    railEls.forEach(function (btn, rIdx) {
+      btn.addEventListener("click", function () {
+        var targetItem = items[rIdx];
+        if (!targetItem) return;
+        setActive(rIdx + 1);
+        if (window.__cxLenis && typeof window.__cxLenis.scrollTo === "function") {
+          window.__cxLenis.scrollTo(targetItem, { offset: -112, duration: 1.35 });
+        } else {
+          targetItem.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
     function setActive(idx) {
       if (idx === lastIdx) return;
       lastIdx = idx;
@@ -1426,6 +1441,13 @@
         segEls[s].classList.toggle("is-active", s === idx - 1);
         segEls[s].classList.toggle("is-done", s < idx - 1);
       }
+      for (var r = 0; r < railEls.length; r++) {
+        var isCur = r === idx - 1;
+        railEls[r].classList.toggle("is-active", isCur);
+        railEls[r].classList.toggle("is-done", r < idx - 1);
+        if (isCur) railEls[r].setAttribute("aria-current", "step");
+        else railEls[r].removeAttribute("aria-current");
+      }
       if (typeof window.__cxPsDotMatrixSet === "function") {
         window.__cxPsDotMatrixSet(idx - 1);
       }
@@ -1435,13 +1457,30 @@
       var anchorY = window.innerHeight * 0.42;
       var bestIdx = 1;
       var bestDist = Infinity;
+      var centers = [];
       for (var i = 0; i < items.length; i++) {
         var rect = items[i].getBoundingClientRect();
         var center = rect.top + rect.height * 0.5;
+        centers.push(center);
         var dist = Math.abs(center - anchorY);
         if (dist < bestDist) {
           bestDist = dist;
           bestIdx = parseInt(items[i].getAttribute("data-ps-index") || String(i + 1), 10);
+        }
+      }
+      for (var c = 0; c < railConns.length; c++) {
+        var c0 = centers[c];
+        var c1 = centers[c + 1];
+        var p = 0;
+        if (typeof c0 === "number" && typeof c1 === "number" && c1 > c0) {
+          p = Math.max(0, Math.min(1, (anchorY - c0) / (c1 - c0)));
+        }
+        var pFixed = p.toFixed(3);
+        if (railConns[c]._lastP !== pFixed) {
+          railConns[c]._lastP = pFixed;
+          railConns[c].style.setProperty("--p", pFixed);
+          railConns[c].classList.toggle("is-filling", p > 0 && p < 1);
+          railConns[c].classList.toggle("is-done", p >= 0.999);
         }
       }
       setActive(bestIdx);
