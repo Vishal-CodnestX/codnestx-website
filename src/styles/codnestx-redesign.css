@@ -3020,7 +3020,10 @@ html.lenis body {
 
 /* 1. KPI & Impact Bento — flows gently from Hero's right-side sky wash */
 #kpi-bento-section {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 14%, rgba(245, 250, 255, 0) 86%, #F5FAFF 100%),
     radial-gradient(50% 62% at 8% 40%, rgba(25, 152, 220, 0.16) 0%, rgba(1, 112, 186, 0.04) 44%, transparent 70%),
     radial-gradient(46% 54% at 92% 68%, rgba(56, 189, 248, 0.14) 0%, rgba(25, 152, 220, 0.03) 46%, transparent 70%),
     linear-gradient(180deg, #F5FAFF 0%, #EEF7FE 50%, #F5FAFF 100%) !important;
@@ -3028,7 +3031,10 @@ html.lenis body {
 
 /* 2. Business Systems — alternating right-top / left-bottom logo blue mist */
 #business-systems-section.cx-systems {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 14%, rgba(245, 250, 255, 0) 86%, #F5FAFF 100%),
     radial-gradient(52% 48% at 88% 22%, rgba(25, 152, 220, 0.16) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 72%),
     radial-gradient(48% 52% at 10% 78%, rgba(1, 112, 186, 0.11) 0%, rgba(25, 152, 220, 0.03) 44%, transparent 70%),
     radial-gradient(40% 44% at 74% 52%, rgba(125, 211, 252, 0.13) 0%, transparent 66%),
@@ -3037,7 +3043,10 @@ html.lenis body {
 
 /* 3. Products Ecosystem — airy left cyan & right brand blue wash */
 #products-ecosystem-section.cx-products-section {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 16%, rgba(245, 250, 255, 0) 84%, #F5FAFF 100%),
     radial-gradient(48% 58% at 16% 46%, rgba(56, 189, 248, 0.16) 0%, rgba(25, 152, 220, 0.04) 46%, transparent 70%),
     radial-gradient(46% 54% at 86% 56%, rgba(25, 152, 220, 0.14) 0%, rgba(1, 112, 186, 0.03) 45%, transparent 70%),
     linear-gradient(180deg, #F5FAFF 0%, #EDF6FE 52%, #F5FAFF 100%) !important;
@@ -3051,7 +3060,10 @@ html.lenis body {
 
 /* 4. Problems Solved (tall sticky scroll) — soft alternating blooms down the scroll */
 #problems-solved-section.cx-ps-section {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 3%, rgba(245, 250, 255, 0) 97%, #F5FAFF 100%),
     radial-gradient(50% 18% at 88% 10%, rgba(25, 152, 220, 0.16) 0%, rgba(56, 189, 248, 0.04) 46%, transparent 72%),
     radial-gradient(48% 20% at 12% 36%, rgba(56, 189, 248, 0.15) 0%, rgba(25, 152, 220, 0.04) 46%, transparent 72%),
     radial-gradient(50% 20% at 90% 62%, rgba(1, 112, 186, 0.12) 0%, rgba(25, 152, 220, 0.03) 45%, transparent 72%),
@@ -3062,15 +3074,25 @@ html.lenis body {
 
 /* 5. Trusted Portfolio & 3D Case Deck */
 #trusted-section.cx-deck3d-section {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 14%, rgba(245, 250, 255, 0) 86%, #F5FAFF 100%),
     radial-gradient(52% 54% at 84% 28%, rgba(25, 152, 220, 0.17) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 70%),
     radial-gradient(46% 52% at 12% 76%, rgba(56, 189, 248, 0.13) 0%, rgba(1, 112, 186, 0.03) 46%, transparent 70%),
     linear-gradient(180deg, #F5FAFF 0%, #EEF7FE 54%, #F5FAFF 100%) !important;
 }
+#trusted-section .cx-deck3d-floor {
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.28) 70%, transparent 100%) !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.28) 70%, transparent 100%) !important;
+}
 
 /* 6. Workflow Engine (04) */
 #ai-engine-section {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 14%, rgba(245, 250, 255, 0) 86%, #F5FAFF 100%),
     radial-gradient(48% 54% at 14% 44%, rgba(25, 152, 220, 0.16) 0%, rgba(1, 112, 186, 0.04) 46%, transparent 70%),
     radial-gradient(46% 50% at 88% 24%, rgba(56, 189, 248, 0.14) 0%, rgba(25, 152, 220, 0.03) 46%, transparent 70%),
     linear-gradient(180deg, #F5FAFF 0%, #EFF7FE 50%, #F5FAFF 100%) !important;
@@ -3078,7 +3100,10 @@ html.lenis body {
 
 /* 7. Light outer canvas around Dark CTA card (dark card itself unchanged) */
 #cx-cta-section.cx-dark-cta-section {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 16%, rgba(245, 250, 255, 0) 84%, #F5FAFF 100%),
     radial-gradient(56% 68% at 50% 52%, rgba(25, 152, 220, 0.12) 0%, transparent 70%),
     radial-gradient(42% 54% at 14% 40%, rgba(56, 189, 248, 0.10) 0%, transparent 66%),
     #F5FAFF !important;
@@ -3086,10 +3111,15 @@ html.lenis body {
 
 /* 8. Engineered for Impact (3D Layer Stack) */
 #engineered-impact-section.cx-ls-section {
+  border-top: none !important;
+  border-bottom: none !important;
   background: #F5FAFF !important;
 }
 #engineered-impact-section #hero-3d.cx-lsh-section.cx-lsh-v2 {
+  border-top: none !important;
+  border-bottom: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 14%, rgba(245, 250, 255, 0) 86%, #F5FAFF 100%),
     radial-gradient(54% 52% at 76% 42%, rgba(25, 152, 220, 0.18) 0%, rgba(1, 112, 186, 0.06) 46%, transparent 70%),
     radial-gradient(44% 48% at 10% 24%, rgba(56, 189, 248, 0.12) 0%, rgba(25, 152, 220, 0.03) 45%, transparent 68%),
     linear-gradient(180deg, #F5FAFF 0%, #EEF7FE 55%, #F5FAFF 100%) !important;
@@ -3097,7 +3127,9 @@ html.lenis body {
 
 /* 9. Pre-Footer Locate Us band */
 .cx-loc {
+  border-top: none !important;
   background:
+    linear-gradient(180deg, #F5FAFF 0%, rgba(245, 250, 255, 0) 28%, rgba(245, 250, 255, 0) 100%),
     radial-gradient(48% 68% at 86% 20%, rgba(25, 152, 220, 0.15) 0%, rgba(56, 189, 248, 0.04) 48%, transparent 72%),
     radial-gradient(46% 62% at 14% 86%, rgba(56, 189, 248, 0.13) 0%, rgba(1, 112, 186, 0.03) 48%, transparent 72%),
     linear-gradient(180deg, #F5FAFF 0%, #EAF4FD 100%) !important;
@@ -3108,58 +3140,131 @@ html.lenis body {
    FOOTER EXECUTIVE SIGNAL STRIP — FROSTED SKY-BLUE LIGHT THEME (Footer stays dark)
    ============================================================================ */
 #bottom-footer.cx-footer-v3 .cx-footer-signal-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px 32px !important;
+  flex-wrap: wrap !important;
+  padding: 24px 40px !important;
+  border-radius: 22px !important;
   background:
-    radial-gradient(62% 140% at 12% 0%, rgba(125, 211, 252, 0.34) 0%, transparent 62%),
-    radial-gradient(54% 130% at 90% 100%, rgba(25, 152, 220, 0.22) 0%, transparent 64%),
-    linear-gradient(135deg, #DDEFFA 0%, #CEE6F8 52%, #C3E1F6 100%) !important;
-  border: 1px solid rgba(125, 211, 252, 0.52) !important;
+    linear-gradient(180deg, #E8F2FC 0%, #EFF6FD 48%, #E4EFFB 100%) !important;
+  border: 1px solid rgba(214, 232, 250, 0.78) !important;
   box-shadow:
-    0 20px 44px -18px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+    0 22px 48px -20px rgba(0, 0, 0, 0.58),
+    inset 0 0 38px 10px rgba(145, 182, 222, 0.72),
+    inset 0 14px 26px -10px rgba(130, 170, 214, 0.42),
+    inset 0 -16px 28px -10px rgba(130, 170, 214, 0.50),
+    inset 32px 0 40px -14px rgba(130, 170, 214, 0.58),
+    inset -32px 0 40px -14px rgba(130, 170, 214, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-signal-bar:hover {
   background:
-    radial-gradient(62% 140% at 12% 0%, rgba(125, 211, 252, 0.42) 0%, transparent 62%),
-    radial-gradient(54% 130% at 90% 100%, rgba(25, 152, 220, 0.26) 0%, transparent 64%),
-    linear-gradient(135deg, #E3F2FB 0%, #D4EAFA 52%, #C9E5F8 100%) !important;
-  border-color: rgba(125, 211, 252, 0.74) !important;
+    linear-gradient(180deg, #ECF5FD 0%, #F2F8FE 48%, #E8F2FC 100%) !important;
+  border-color: rgba(224, 238, 252, 0.90) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-sla-readout {
-  border-left-color: #0170BA !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding-left: 10px !important;
+  border-left: 2px solid #0170BA !important;
+  line-height: 1.25 !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-sla-key {
-  color: #060821 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #0B1530 !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-sla-slash {
-  color: rgba(6, 8, 33, 0.30) !important;
+  color: rgba(11, 21, 48, 0.34) !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-sla-val {
-  color: #0162A6 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #0168B3 !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-signal-note {
-  color: #294361 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #4A5B73 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-metrics {
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+  flex-wrap: wrap !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 10px !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-metric strong {
-  color: #060821 !important;
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+  color: #0B1530 !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-metric:hover strong {
-  color: #0162A6 !important;
+  color: #0168B3 !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-metric span {
-  color: #294361 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #4A5B73 !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-metric-div {
-  background: rgba(6, 8, 33, 0.16) !important;
+  width: 1px !important;
+  height: 22px !important;
+  background: rgba(11, 21, 48, 0.22) !important;
+  align-self: center !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-signal-cta {
-  background: linear-gradient(135deg, #060821 0%, #0C2552 100%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 15px 28px !important;
+  border-radius: 9999px !important;
+  background: #0A1328 !important;
   color: #FFFFFF !important;
-  box-shadow: 0 10px 22px -8px rgba(6, 8, 33, 0.40) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 10px 24px -10px rgba(6, 8, 33, 0.45) !important;
 }
 #bottom-footer.cx-footer-v3 .cx-footer-signal-cta:hover {
-  background: linear-gradient(135deg, #0170BA 0%, #1998DC 100%) !important;
+  background: #0170BA !important;
   color: #FFFFFF !important;
   box-shadow: 0 12px 26px -8px rgba(1, 112, 186, 0.48) !important;
+}
+@media (max-width: 767px) {
+  #bottom-footer.cx-footer-v3 .cx-footer-signal-bar {
+    padding: 20px 22px !important;
+  }
+  #bottom-footer.cx-footer-v3 .cx-footer-signal-metrics {
+    gap: 14px 18px !important;
+  }
+  #bottom-footer.cx-footer-v3 .cx-footer-metric strong {
+    font-size: 20px !important;
+  }
 }
 
 /* ============================================================================
@@ -3238,4 +3343,736 @@ html.lenis body {
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
+}
+
+
+/* ============================================================================
+   WHAT WE DELIVER — FULL-WIDTH 6-COLUMN GRID (.cx-deliver-*)
+   Dedicated classes scoped strictly to the pre-footer What we deliver section.
+   ============================================================================ */
+.cx-deliver-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px;
+}
+.cx-deliver-item {
+  min-width: 0;
+}
+.cx-deliver-icon {
+  width: 44px;
+  height: 44px;
+  display: block;
+  margin-bottom: 14px;
+  flex: none;
+  overflow: visible;
+}
+.cx-deliver-item h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--cx-navy, #060821);
+}
+.cx-deliver-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cx-body, #334155);
+}
+@media (max-width: 1279px) {
+  .cx-deliver-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 28px;
+  }
+}
+@media (max-width: 767px) {
+  .cx-deliver-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+}
+@media (max-width: 479px) {
+  .cx-deliver-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+
+/* ============================================================================
+   FOOTER V4 REDESIGN (Strictly scoped to #bottom-footer.cx-footer-v3)
+   Matches footer_final_v4.jpg with uploaded SVG icons.
+   ============================================================================ */
+#bottom-footer.cx-footer-v3 {
+  border-radius: 28px 28px 0 0 !important;
+  border-top: none !important;
+  background: linear-gradient(180deg, #060D24 0%, #04091B 100%) !important;
+  padding: 36px 28px 0 !important;
+  margin-top: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-glow,
+#bottom-footer.cx-footer-v3 .cx-footer-grid-bg {
+  display: none !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-container {
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+}
+
+/* Frosted Sky-Blue Top Executive Signal Bar */
+#bottom-footer.cx-footer-v3 .cx-footer-signal-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px 32px !important;
+  flex-wrap: wrap !important;
+  padding: 22px 34px !important;
+  margin-bottom: 42px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(180deg, #E8F2FC 0%, #EFF6FD 48%, #E4EFFB 100%) !important;
+  border: 1px solid rgba(214, 232, 250, 0.78) !important;
+  box-shadow:
+    0 22px 48px -20px rgba(0, 0, 0, 0.58),
+    inset 0 0 38px 10px rgba(145, 182, 222, 0.72),
+    inset 0 14px 26px -10px rgba(130, 170, 214, 0.42),
+    inset 0 -16px 28px -10px rgba(130, 170, 214, 0.50),
+    inset 32px 0 40px -14px rgba(130, 170, 214, 0.58),
+    inset -32px 0 40px -14px rgba(130, 170, 214, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-bar:hover {
+  background: linear-gradient(180deg, #ECF5FD 0%, #F2F8FE 48%, #E8F2FC 100%) !important;
+  border-color: rgba(224, 238, 252, 0.90) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-key {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #09142E !important;
+  letter-spacing: -0.01em !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-sep {
+  width: 1px !important;
+  height: 12px !important;
+  background: rgba(15, 23, 42, 0.14) !important;
+  flex-shrink: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #475569 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #2296E6 !important;
+  flex-shrink: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-note {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #64748B !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-metrics {
+  display: flex !important;
+  align-items: center !important;
+  gap: 28px !important;
+  flex-wrap: wrap !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 9px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric strong {
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.05 !important;
+  color: #1992E2 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric:hover strong {
+  color: #0170BA !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: #64748B !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric-div {
+  width: 1px !important;
+  height: 24px !important;
+  background: rgba(15, 23, 42, 0.12) !important;
+  align-self: center !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  padding: 7px 7px 7px 22px !important;
+  border-radius: 9999px !important;
+  background: #060E24 !important;
+  color: #FFFFFF !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 10px 24px -10px rgba(6, 14, 36, 0.5) !important;
+  transition: background 0.22s ease, transform 0.22s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta:hover {
+  background: #0D1B3E !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-cta-circle {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #1C96E8 !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Main 4-Column Grid */
+#bottom-footer.cx-footer-v3 .cx-footer-main {
+  display: grid !important;
+  grid-template-columns: 1.25fr 0.9fr 0.9fr 1.25fr !important;
+  gap: 36px !important;
+  align-items: start !important;
+  padding-bottom: 36px !important;
+}
+
+/* Brand Column */
+#bottom-footer.cx-footer-v3 .cx-footer-brand-name {
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #FFFFFF !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-tagline {
+  margin: 12px 0 22px !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+  color: #8A9BB5 !important;
+  max-width: 280px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 9px 20px 9px 10px !important;
+  margin-bottom: 12px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, rgba(24, 38, 72, 0.72) 0%, rgba(16, 27, 54, 0.82) 100%) !important;
+  border: 1px solid rgba(148, 179, 224, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  width: fit-content !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(25, 152, 220, 0.18) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  color: #38BDF8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  line-height: 1.25 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-text strong {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #F1F5F9 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-text span {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: #8A9BB5 !important;
+}
+
+/* Unified Socials Pill */
+#bottom-footer.cx-footer-v3 .cx-footer-socials {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 10px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, rgba(24, 38, 72, 0.72) 0%, rgba(16, 27, 54, 0.82) 100%) !important;
+  border: 1px solid rgba(148, 179, 224, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  width: fit-content !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-social-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #DCE7F7 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: color 0.2s ease, background 0.2s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-social-btn:hover {
+  color: #38BDF8 !important;
+  background: rgba(56, 189, 248, 0.12) !important;
+  transform: none !important;
+}
+
+/* Middle Navigation Columns (Title Case, No Chevrons) */
+#bottom-footer.cx-footer-v3 .cx-footer-col-title {
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  color: #FFFFFF !important;
+  margin: 0 0 16px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 11px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links a {
+  color: #93A4BD !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  display: inline-block !important;
+  padding-bottom: 0 !important;
+  transition: color 0.2s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links a::before,
+#bottom-footer.cx-footer-v3 .cx-footer-links a::after {
+  content: none !important;
+  display: none !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links a:hover {
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+
+/* Direct Engineering Desk Card */
+#bottom-footer.cx-footer-v3 .cx-footer-contact-card {
+  background: linear-gradient(180deg, rgba(16, 30, 64, 0.86) 0%, rgba(10, 20, 46, 0.92) 100%) !important;
+  border: 1px solid rgba(56, 130, 214, 0.26) !important;
+  border-radius: 20px !important;
+  padding: 18px !important;
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.55) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-desk-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-desk-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(25, 152, 220, 0.18) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  color: #38BDF8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-desk-title {
+  margin: 0 !important;
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.01em !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-desk-rows {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 12px !important;
+  border-radius: 13px !important;
+  background: rgba(26, 42, 78, 0.58) !important;
+  border: 1px solid rgba(148, 179, 224, 0.14) !important;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, background 0.2s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row--link:hover {
+  background: rgba(32, 52, 94, 0.72) !important;
+  border-color: rgba(56, 189, 248, 0.32) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-row-icon {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #A7B8D0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-row-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-lbl {
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #8A9BB5 !important;
+  line-height: 1.2 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-val {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+  line-height: 1.3 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-val-accent {
+  color: #38BDF8 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-row-arrow {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background: #1C96E8 !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Trust Badges Inside Desk Card */
+#bottom-footer.cx-footer-v3 .cx-footer-badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 14px !important;
+  margin-top: 14px !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-badges span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #B8C7DC !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-badges span svg {
+  color: #38BDF8 !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 1080px) {
+  #bottom-footer.cx-footer-v3 .cx-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 32px !important;
+  }
+}
+@media (max-width: 767px) {
+  #bottom-footer.cx-footer-v3 {
+    border-radius: 22px 22px 0 0 !important;
+    padding: 24px 18px 0 !important;
+  }
+  #bottom-footer.cx-footer-v3 .cx-footer-signal-bar {
+    padding: 18px 20px !important;
+    margin-bottom: 30px !important;
+  }
+  #bottom-footer.cx-footer-v3 .cx-footer-main {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  #bottom-footer.cx-footer-v3 .cx-footer-signal-metrics {
+    gap: 14px 18px !important;
+  }
+  #bottom-footer.cx-footer-v3 .cx-footer-metric strong {
+    font-size: 22px !important;
+  }
+}
+
+/* Polish: remove legacy pseudo-dots, guarantee full opacity, match v4 card contrast */
+#bottom-footer.cx-footer-v3 .cx-footer-hq-chip::before,
+#bottom-footer.cx-footer-v3 .cx-footer-hq-chip::after,
+#bottom-footer.cx-footer-v3 .cx-footer-sla-dot::before,
+#bottom-footer.cx-footer-v3 .cx-footer-sla-dot::after {
+  content: none !important;
+  display: none !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-sla-dot {
+  box-shadow: none !important;
+  animation: none !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-brand-col,
+#bottom-footer.cx-footer-v3 .cx-footer-col,
+#bottom-footer.cx-footer-v3 .cx-footer-contact-col,
+#bottom-footer.cx-footer-v3 .cx-footer-contact-card {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-card {
+  background: linear-gradient(180deg, #0F1F44 0%, #0B1735 100%) !important;
+  border: 1px solid rgba(56, 138, 224, 0.30) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row {
+  background: rgba(29, 46, 86, 0.72) !important;
+  border: 1px solid rgba(148, 179, 224, 0.16) !important;
+}
+
+/* ============================================================================
+   FOOTER V4 ON-HOVER INTERACTIONS (Strictly scoped to #bottom-footer.cx-footer-v3)
+   ============================================================================ */
+#bottom-footer.cx-footer-v3 .cx-footer-metric {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric strong,
+#bottom-footer.cx-footer-v3 .cx-footer-metric span {
+  transition: color 0.22s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric:hover {
+  transform: translateY(-1px) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric:hover strong {
+  color: #0170BA !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-metric:hover span {
+  color: #09142E !important;
+}
+
+/* Signal Bar CTA Pill */
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta {
+  transition: background 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-cta-circle {
+  transition: background 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-cta-circle svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta:hover {
+  background: #0B1B3E !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 28px -10px rgba(28, 150, 232, 0.45), 0 8px 18px -8px rgba(6, 14, 36, 0.55) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta:hover .cx-footer-cta-circle {
+  background: #38BDF8 !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.5) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta:hover .cx-footer-cta-circle svg {
+  transform: translateX(2px) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-signal-cta:active {
+  transform: translateY(0) !important;
+}
+
+/* Brand Logo, Location Pill & Unified Socials Pill */
+#bottom-footer.cx-footer-v3 .cx-footer-brand-name {
+  transition: color 0.22s ease, text-shadow 0.22s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-logo-wrap:hover .cx-footer-brand-name {
+  color: #E0F2FE !important;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.36) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-chip {
+  transition: border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-icon {
+  transition: background 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-chip:hover {
+  border-color: rgba(56, 189, 248, 0.42) !important;
+  background: linear-gradient(180deg, rgba(28, 46, 88, 0.82) 0%, rgba(18, 32, 64, 0.9) 100%) !important;
+  box-shadow: 0 10px 22px -12px rgba(28, 150, 232, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-hq-chip:hover .cx-footer-hq-icon {
+  background: rgba(28, 150, 232, 0.28) !important;
+  border-color: rgba(125, 211, 252, 0.48) !important;
+  color: #7DD3FC !important;
+  transform: scale(1.05) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-socials {
+  transition: border-color 0.24s ease, box-shadow 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-socials:hover {
+  border-color: rgba(148, 179, 224, 0.34) !important;
+  box-shadow: 0 10px 22px -14px rgba(28, 150, 232, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-social-btn {
+  transition: color 0.22s ease, background 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-social-btn:hover {
+  color: #FFFFFF !important;
+  background: #1C96E8 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px -4px rgba(28, 150, 232, 0.58) !important;
+}
+
+/* Middle Navigation Links — Smooth Glide + Sky-Blue Underline */
+#bottom-footer.cx-footer-v3 .cx-footer-links a {
+  position: relative !important;
+  padding-bottom: 3px !important;
+  transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links a::before {
+  content: none !important;
+  display: none !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links a::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 1.5px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #38BDF8 0%, #1C96E8 100%) !important;
+  transform-origin: left center !important;
+  transform: scaleX(0) !important;
+  opacity: 0 !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links a:hover {
+  color: #FFFFFF !important;
+  transform: translateX(4px) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-links a:hover::after {
+  transform: scaleX(1) !important;
+  opacity: 1 !important;
+}
+
+/* Direct Engineering Desk Card & Rows */
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row {
+  transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-row-icon,
+#bottom-footer.cx-footer-v3 .cx-footer-row-arrow {
+  transition: background 0.24s ease, color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-row-arrow svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row:hover {
+  border-color: rgba(148, 179, 224, 0.28) !important;
+  background: rgba(34, 54, 98, 0.78) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row:hover .cx-footer-row-icon {
+  color: #E2EEFA !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row--link:hover {
+  background: rgba(34, 58, 108, 0.88) !important;
+  border-color: rgba(56, 189, 248, 0.48) !important;
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0 10px 22px -12px rgba(28, 150, 232, 0.5) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row--link:hover .cx-footer-row-icon {
+  background: rgba(28, 150, 232, 0.24) !important;
+  color: #7DD3FC !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row--link:hover .cx-footer-row-arrow {
+  background: #38BDF8 !important;
+  transform: scale(1.08) !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-contact-row--link:hover .cx-footer-row-arrow svg {
+  transform: translateX(2px) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-badges span {
+  transition: color 0.2s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-badges span svg {
+  transition: color 0.2s ease, transform 0.2s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-badges span:hover {
+  color: #F1F5F9 !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-badges span:hover svg {
+  color: #7DD3FC !important;
+  transform: scale(1.08) !important;
+}
+
+/* Bottom Legal Links & Back-to-Top Pill */
+#bottom-footer.cx-footer-v3 .cx-footer-legal a {
+  position: relative !important;
+  transition: color 0.22s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-legal a:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(56, 189, 248, 0.7) !important;
+  text-underline-offset: 4px !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-top-btn {
+  transition: background 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-top-btn svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-top-btn:hover {
+  background: rgba(28, 150, 232, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px -8px rgba(28, 150, 232, 0.48) !important;
+}
+#bottom-footer.cx-footer-v3 .cx-footer-top-btn:hover svg {
+  transform: translateY(-2px) !important;
+  color: #38BDF8 !important;
+}
+#bottom-footer.cx-footer-v3 a:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.75) !important;
+  outline-offset: 3px !important;
 }
