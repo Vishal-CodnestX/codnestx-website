@@ -1,6 +1,15 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: [
+    './src/components/ExitIntentPopup.tsx',
+    './src/components/ContactAuditModal.tsx',
+    './src/components/slide-action-button.tsx',
+    './src/components/popup-icons.tsx',
+  ],
+  important: '.cx-popup-scope',
+  corePlugins: {
+    preflight: false,
+  },
   theme: {
     extend: {
       colors: {

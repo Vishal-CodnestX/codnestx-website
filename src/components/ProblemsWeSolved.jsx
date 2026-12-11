@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { openContactModal } from '../lib/contactModal';
 import '../styles/codnestx-redesign.css';
 
 const INDUSTRIES = [
@@ -353,7 +354,16 @@ export default function ProblemsWeSolved() {
                   Six core industries engineered with custom ERP, CRM, AI automation, and unified business workflows.
                 </p>
                 <div className="cx-ps-banner-foot">
-                  <a href="#cx-cta-section" className="cx-ps-banner-cta">
+                  <a
+                    href="#cx-cta-section"
+                    className="cx-ps-banner-cta"
+                    data-contact-modal="true"
+                    data-source="problems-solved"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openContactModal("problems-solved", e.currentTarget);
+                    }}
+                  >
                     <span>START A PROJECT</span>
                     <span aria-hidden="true">↗</span>
                   </a>

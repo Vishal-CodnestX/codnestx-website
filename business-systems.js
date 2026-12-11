@@ -11,19 +11,22 @@ if (section) {
   const cards = [...section.querySelectorAll('.cx-systems-card')];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = section.querySelector('.cx-systems-motion');
-  const label = toggle.querySelector('span');
+  const label = toggle ? toggle.querySelector('span') : null;
   let userPaused = false;
   let resizeFrame = 0;
 
   function updateMotion() {
     const paused = userPaused || motion.matches;
     section.classList.toggle('is-motion-paused', paused);
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.disabled = motion.matches;
-    toggle.querySelector('svg').replaceWith(createIcon(paused ? 'play' : 'pause', 'cx-systems-motion-icon'));
-    label.textContent = motion.matches ? 'Reduced motion enabled' : paused ? 'Resume animation' : 'Pause animation';
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.disabled = motion.matches;
+      const icon = toggle.querySelector('svg');
+      if (icon) icon.replaceWith(createIcon(paused ? 'play' : 'pause', 'cx-systems-motion-icon'));
+      if (label) label.textContent = motion.matches ? 'Reduced motion enabled' : paused ? 'Resume animation' : 'Pause animation';
+    }
   }
-  toggle.addEventListener('click', () => { userPaused = !userPaused; updateMotion(); });
+  if (toggle) toggle.addEventListener('click', () => { userPaused = !userPaused; updateMotion(); });
   motion.addEventListener('change', updateMotion);
   updateMotion();
 

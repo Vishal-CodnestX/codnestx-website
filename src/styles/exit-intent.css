@@ -1,0 +1,253 @@
+/* Zero-specificity (:where) scoped preflight strictly inside popup roots
+   so every Tailwind utility class wins cleanly while the host page stays 100% untouched. */
+:where(.cx-exit-popup-root, .cx-contact-modal-root),
+:where(.cx-exit-popup-root *, .cx-contact-modal-root *),
+:where(.cx-exit-popup-root *::before, .cx-contact-modal-root *::before),
+:where(.cx-exit-popup-root *::after, .cx-contact-modal-root *::after) {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: #dce8f6;
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-ring-inset: ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(30 143 225 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur: ;
+  --tw-brightness: ;
+  --tw-contrast: ;
+  --tw-grayscale: ;
+  --tw-hue-rotate: ;
+  --tw-invert: ;
+  --tw-saturate: ;
+  --tw-sepia: ;
+  --tw-drop-shadow: ;
+  --tw-backdrop-blur: ;
+  --tw-backdrop-brightness: ;
+  --tw-backdrop-contrast: ;
+  --tw-backdrop-grayscale: ;
+  --tw-backdrop-hue-rotate: ;
+  --tw-backdrop-invert: ;
+  --tw-backdrop-opacity: ;
+  --tw-backdrop-saturate: ;
+  --tw-backdrop-sepia: ;
+  --tw-gradient-from-position: ;
+  --tw-gradient-via-position: ;
+  --tw-gradient-to-position: ;
+}
+
+:where(.cx-exit-popup-root h2, .cx-exit-popup-root p, .cx-contact-modal-root h2, .cx-contact-modal-root p) {
+  margin: 0;
+}
+
+:where(.cx-exit-popup-root button, .cx-contact-modal-root button) {
+  font-family: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  background-image: none;
+  -webkit-appearance: button;
+  appearance: button;
+  cursor: pointer;
+}
+
+:where(.cx-contact-modal-root input, .cx-contact-modal-root textarea) {
+  font-family: inherit;
+  font-size: 100%;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background-color: transparent;
+}
+
+@tailwind utilities;
+
+/* ---- Exit-Intent Popup entrance ---- */
+@keyframes cx-exit-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cx-exit-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cx-exit-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cx-exit-backdrop-enter {
+  animation: cx-exit-backdrop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cx-exit-modal-enter {
+  animation: cx-exit-modal-in 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cx-exit-sheet-enter {
+  animation: cx-exit-sheet-in 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- Contact Audit Modal open / close transitions ---- */
+@keyframes cx-contact-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cx-contact-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes cx-contact-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cx-contact-card-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.cx-contact-overlay-enter {
+  animation: cx-contact-overlay-in 200ms ease-out forwards;
+}
+
+.cx-contact-overlay-exit {
+  animation: cx-contact-overlay-out 200ms ease-in forwards;
+}
+
+.cx-contact-card-enter {
+  animation: cx-contact-card-in 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cx-contact-card-exit {
+  animation: cx-contact-card-out 250ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* ---- Stacked 3D layers gentle float + staggered per-layer breathing ---- */
+@keyframes cx-stack-float {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes cx-stack-layer-breathe-top {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes cx-stack-layer-breathe-mid {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes cx-stack-layer-breathe-bot {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(1.5px);
+  }
+}
+
+.cx-stack-float-wrap {
+  animation: cx-stack-float 4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cx-stack-layer-top {
+  animation: cx-stack-layer-breathe-top 4s ease-in-out 0s infinite alternate;
+}
+
+.cx-stack-layer-mid {
+  animation: cx-stack-layer-breathe-mid 4s ease-in-out 0.35s infinite alternate;
+}
+
+.cx-stack-layer-bot {
+  animation: cx-stack-layer-breathe-bot 4s ease-in-out 0.7s infinite alternate;
+}
+
+@keyframes cx-audit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cx-audit-spinner {
+  animation: cx-audit-spin 750ms linear infinite;
+}
+
+/* ---- Reduced motion support ---- */
+@media (prefers-reduced-motion: reduce) {
+  .cx-exit-backdrop-enter,
+  .cx-exit-modal-enter,
+  .cx-exit-sheet-enter,
+  .cx-stack-float-wrap,
+  .cx-stack-layer-top,
+  .cx-stack-layer-mid,
+  .cx-stack-layer-bot {
+    animation: none !important;
+  }
+
+  .cx-contact-card-enter {
+    animation: cx-contact-overlay-in 200ms ease-out forwards;
+  }
+
+  .cx-contact-card-exit {
+    animation: cx-contact-overlay-out 200ms ease-in forwards;
+  }
+}

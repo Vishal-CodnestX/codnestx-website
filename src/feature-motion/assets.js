@@ -1,5 +1,5 @@
 const base = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) ? import.meta.env.BASE_URL : '/';
-export const asset = path => `${base}motion/${path}`;
+export const asset = path => (typeof window !== 'undefined' && window.__CX_MOTION_ASSETS__ && window.__CX_MOTION_ASSETS__[path]) || `${base}motion/${path}`;
 export const profiles = {
   customer: { name: 'Rahul Mehta', role: 'Customer', image: asset('profiles/customer.jpg') },
   sales: { name: 'Priya Shah', role: 'Sales executive', image: asset('profiles/sales-executive.jpg') },

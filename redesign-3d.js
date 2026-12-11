@@ -320,7 +320,7 @@
               '</div>' +
             '</div>' +
           '</div>' +
-          '<a class="cx-deck3d-cta-pill" href="#cx-cta-section" data-lenis-link="#cx-cta-section">Discuss similar build ↗</a>';
+          '<a class="cx-deck3d-cta-pill" href="#cx-cta-section" data-contact-modal="true" data-source="portfolio-card">Discuss similar build ↗</a>';
 
         card.addEventListener("click", function (e) {
           if (idx !== activeIdx) {
