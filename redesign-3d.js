@@ -1775,7 +1775,7 @@
       },
       {
         /* Lucide: clipboard-check */
-        cat: "Services & Consulting",
+        cat: "Services & Team Management",
         svg:
           '<g fill="none" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">' +
           '<rect class="cx-draw-stroke" width="8" height="4" x="8" y="2" rx="1" ry="1" stroke="#E2E8F0"/>' +
@@ -1784,6 +1784,15 @@
           '</g>'
       }
     ];
+
+    // Consulting now has its own supplied artwork and industry entry.
+    INDUSTRIES.push({
+      cat: "Consulting & Professional Services",
+      svg: '<g fill="none" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect class="cx-draw-stroke" x="2" y="7" width="20" height="14" rx="2" stroke="#E2E8F0"/>' +
+        '<path class="cx-draw-stroke" d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 12a20 20 0 0 0 20 0M12 12v2" stroke="#38BDF8"/>' +
+        '</g>'
+    });
 
     var initialIdx = (typeof window.__cxPsActiveIdx === 'number' && window.__cxPsActiveIdx >= 0 && window.__cxPsActiveIdx < INDUSTRIES.length)
       ? window.__cxPsActiveIdx : 0;
@@ -1837,7 +1846,7 @@
         icons[k].classList.add('is-active');
       }
       if (ringEl) {
-        ringEl.style.setProperty('--cx-ps-ring-deg', (k * 60) + 'deg');
+        ringEl.style.setProperty('--cx-ps-ring-deg', (k * 360 / INDUSTRIES.length) + 'deg');
       }
       idx = k;
 
